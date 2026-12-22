@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![LaTeX Live Preview](./.github/assets/hero.png)](https://github.com/inthree3/latex-live-preview)
+[![Galley](./.github/assets/hero.png)](https://github.com/inthree3/galley)
 
 </div>
 
@@ -14,17 +14,17 @@
 >
 > | [<img alt="GitHub Follow" src="https://img.shields.io/github/followers/inthree3?style=flat-square&logo=github&labelColor=black&color=24292f" width="156px" />](https://github.com/inthree3) | Follow [@inthree3](https://github.com/inthree3) on GitHub for more research & developer tools. |
 > | :----- | :----- |
-> | [<img alt="Star Repo" src="https://img.shields.io/badge/star-latex--live--preview-0073FF?style=flat-square&logo=github&logoColor=white&labelColor=black" width="156px" />](https://github.com/inthree3/latex-live-preview) | If this saves you time while drafting papers, consider starring the repository. |
-> | [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-5865F2?style=flat-square&logo=github&logoColor=white&labelColor=black" width="156px" />](https://github.com/inthree3/latex-live-preview/issues) | Share ideas, edge cases, or bug reports on GitHub Issues. |
+> | [<img alt="Star Repo" src="https://img.shields.io/badge/star-Galley-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=black" width="156px" />](https://github.com/inthree3/galley) | If this saves you time while drafting papers, consider starring the repository. |
+> | [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-1C5857?style=flat-square&logo=github&logoColor=white&labelColor=black" width="156px" />](https://github.com/inthree3/galley/issues) | Share ideas, edge cases, or bug reports on GitHub Issues. |
 
 <div align="center">
 
-[![Python](https://img.shields.io/badge/python-3.8%2B-0073FF?labelColor=black&logo=python&logoColor=white&style=flat-square)](#prerequisites)
-[![Dependencies](https://img.shields.io/badge/dependencies-zero-0073FF?labelColor=black&style=flat-square)](#features)
-[![Engine](https://img.shields.io/badge/engine-tectonic-0073FF?labelColor=black&style=flat-square)](https://tectonic-typesetting.github.io/)
-[![GitHub Stars](https://img.shields.io/github/stars/inthree3/latex-live-preview?color=0073FF&labelColor=black&style=flat-square)](https://github.com/inthree3/latex-live-preview/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/inthree3/latex-live-preview?color=0073FF&labelColor=black&style=flat-square)](https://github.com/inthree3/latex-live-preview/network/members)
-[![GitHub Issues](https://img.shields.io/github/issues/inthree3/latex-live-preview?color=0073FF&labelColor=black&style=flat-square)](https://github.com/inthree3/latex-live-preview/issues)
+[![Python](https://img.shields.io/badge/python-3.8%2B-FF4D00?labelColor=black&logo=python&logoColor=white&style=flat-square)](#prerequisites)
+[![Dependencies](https://img.shields.io/badge/dependencies-zero-FF4D00?labelColor=black&style=flat-square)](#features)
+[![Engine](https://img.shields.io/badge/engine-tectonic-FF4D00?labelColor=black&style=flat-square)](https://tectonic-typesetting.github.io/)
+[![GitHub Stars](https://img.shields.io/github/stars/inthree3/galley?color=FF4D00&labelColor=black&style=flat-square)](https://github.com/inthree3/galley/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/inthree3/galley?color=FF4D00&labelColor=black&style=flat-square)](https://github.com/inthree3/galley/network/members)
+[![GitHub Issues](https://img.shields.io/github/issues/inthree3/galley?color=FF4D00&labelColor=black&style=flat-square)](https://github.com/inthree3/galley/issues)
 [![License](https://img.shields.io/badge/license-MIT-white?labelColor=black&style=flat-square)](#license)
 
 [🇺🇸 English](README.md) | [🇰🇷 한국어](README.ko.md)
@@ -32,6 +32,12 @@
 </div>
 
 <!-- </CENTERED SECTION FOR GITHUB DISPLAY> -->
+
+[Read the sample paper](examples/berkeley/main.tex) or try it from the repository root.
+
+```bash
+python3 preview.py --dir examples/berkeley
+```
 
 | Editor & Live PDF Preview (Dark) | Editor & Live PDF Preview (Light) |
 |:---:|:---:|
@@ -49,11 +55,11 @@
 
 </div>
 
-> **Run `python3 /path/to/latex-live-preview/preview.py` from any LaTeX project directory to launch the editor at `http://127.0.0.1:23630` with zero Python setup.**
+> **Run `python3 /path/to/galley/preview.py` from any LaTeX project directory to launch the editor at `http://127.0.0.1:23630` with zero Python setup.**
 
 ## Overview
 
-**LaTeX Live Preview** keeps your manuscript local on disk while giving you a fast split-pane browser editor and an auditable history of every human vs. agent edit.
+**Galley** keeps your manuscript local on disk while giving you a fast split-pane browser editor and an auditable history of every human vs. agent edit.
 
 | Label | Source | Recorded When | Data Location |
 |-------|--------|---------------|---------------|
@@ -101,10 +107,10 @@ When coding agents edit `.tex` and `.bib` files directly in your repo, `git diff
 ### Quick Start
 
 ```bash
-git clone https://github.com/inthree3/latex-live-preview.git
+git clone https://github.com/inthree3/galley.git
 cd /path/to/your-latex-project
 
-python3 /path/to/latex-live-preview/preview.py
+python3 /path/to/galley/preview.py
 ```
 
 That's it. Your browser opens `http://127.0.0.1:23630` and compiles `main.tex` immediately.
@@ -121,7 +127,7 @@ That's it. Your browser opens `http://127.0.0.1:23630` and compiles `main.tex` i
 You never need to copy scripts into your paper repository. Point `--dir` at any manuscript folder:
 
 ```bash
-python3 /path/to/latex-live-preview/preview.py \
+python3 /path/to/galley/preview.py \
   --dir ~/papers/my-paper \
   --main main.tex \
   --max-pages 8
@@ -208,8 +214,8 @@ Keep changes focused and preserve the zero-dependency Python standard library de
 ## License
 
 <p align="center">
-  <a href="https://github.com/inthree3/latex-live-preview">
-    <img src=".github/assets/footer.png" width="540" alt="LaTeX Live Preview illustration">
+  <a href="https://github.com/inthree3/galley">
+    <img src=".github/assets/footer.png" width="540" alt="Galley illustration">
   </a>
 </p>
 

@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![LaTeX Live Preview](./.github/assets/hero.png)](https://github.com/inthree3/latex-live-preview)
+[![Galley](./.github/assets/hero.png)](https://github.com/inthree3/galley)
 
 </div>
 
@@ -14,17 +14,17 @@
 >
 > | [<img alt="GitHub Follow" src="https://img.shields.io/github/followers/inthree3?style=flat-square&logo=github&labelColor=black&color=24292f" width="156px" />](https://github.com/inthree3) | [@inthree3](https://github.com/inthree3)를 팔로우하고 다른 연구·개발 도구도 만나보세요. |
 > | :----- | :----- |
-> | [<img alt="Star Repo" src="https://img.shields.io/badge/star-latex--live--preview-0073FF?style=flat-square&logo=github&logoColor=white&labelColor=black" width="156px" />](https://github.com/inthree3/latex-live-preview) | 논문 작성에 도움이 됐다면 Star로 응원해 주세요. |
-> | [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-5865F2?style=flat-square&logo=github&logoColor=white&labelColor=black" width="156px" />](https://github.com/inthree3/latex-live-preview/issues) | 버그 제보나 아이디어는 GitHub Issues에 남겨주세요. |
+> | [<img alt="Star Repo" src="https://img.shields.io/badge/star-Galley-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=black" width="156px" />](https://github.com/inthree3/galley) | 논문 작성에 도움이 됐다면 Star로 응원해 주세요. |
+> | [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-1C5857?style=flat-square&logo=github&logoColor=white&labelColor=black" width="156px" />](https://github.com/inthree3/galley/issues) | 버그 제보나 아이디어는 GitHub Issues에 남겨주세요. |
 
 <div align="center">
 
-[![Python](https://img.shields.io/badge/python-3.8%2B-0073FF?labelColor=black&logo=python&logoColor=white&style=flat-square)](#사전-요구-사항)
-[![Dependencies](https://img.shields.io/badge/dependencies-zero-0073FF?labelColor=black&style=flat-square)](#주요-기능)
-[![Engine](https://img.shields.io/badge/engine-tectonic-0073FF?labelColor=black&style=flat-square)](https://tectonic-typesetting.github.io/)
-[![GitHub Stars](https://img.shields.io/github/stars/inthree3/latex-live-preview?color=0073FF&labelColor=black&style=flat-square)](https://github.com/inthree3/latex-live-preview/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/inthree3/latex-live-preview?color=0073FF&labelColor=black&style=flat-square)](https://github.com/inthree3/latex-live-preview/network/members)
-[![GitHub Issues](https://img.shields.io/github/issues/inthree3/latex-live-preview?color=0073FF&labelColor=black&style=flat-square)](https://github.com/inthree3/latex-live-preview/issues)
+[![Python](https://img.shields.io/badge/python-3.8%2B-FF4D00?labelColor=black&logo=python&logoColor=white&style=flat-square)](#사전-요구-사항)
+[![Dependencies](https://img.shields.io/badge/dependencies-zero-FF4D00?labelColor=black&style=flat-square)](#주요-기능)
+[![Engine](https://img.shields.io/badge/engine-tectonic-FF4D00?labelColor=black&style=flat-square)](https://tectonic-typesetting.github.io/)
+[![GitHub Stars](https://img.shields.io/github/stars/inthree3/galley?color=FF4D00&labelColor=black&style=flat-square)](https://github.com/inthree3/galley/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/inthree3/galley?color=FF4D00&labelColor=black&style=flat-square)](https://github.com/inthree3/galley/network/members)
+[![GitHub Issues](https://img.shields.io/github/issues/inthree3/galley?color=FF4D00&labelColor=black&style=flat-square)](https://github.com/inthree3/galley/issues)
 [![License](https://img.shields.io/badge/license-MIT-white?labelColor=black&style=flat-square)](#라이선스)
 
 [🇺🇸 English](README.md) | [🇰🇷 한국어](README.ko.md)
@@ -32,6 +32,12 @@
 </div>
 
 <!-- </CENTERED SECTION FOR GITHUB DISPLAY> -->
+
+[예제 논문 원문](examples/berkeley/main.tex)을 읽거나 저장소 루트에서 다음 명령으로 열어 보세요.
+
+```bash
+python3 preview.py --dir examples/berkeley
+```
 
 | 편집기 & 실시간 PDF 미리보기 (다크) | 편집기 & 실시간 PDF 미리보기 (라이트) |
 |:---:|:---:|
@@ -49,11 +55,11 @@
 
 </div>
 
-> **아무 LaTeX 프로젝트 폴더에서 `python3 /path/to/latex-live-preview/preview.py`만 실행하면 별도 설치 없이 `http://127.0.0.1:23630`에서 바로 편집기가 열립니다.**
+> **아무 LaTeX 프로젝트 폴더에서 `python3 /path/to/galley/preview.py`만 실행하면 별도 설치 없이 `http://127.0.0.1:23630`에서 바로 편집기가 열립니다.**
 
 ## 개요
 
-**LaTeX Live Preview**는 원고를 로컬 디스크에 그대로 둔 채 브라우저 분할 화면에서 실시간으로 편집·컴파일하고, 사람이 쓴 문장과 에이전트가 수정한 문장을 단어 단위로 기록합니다.
+**Galley**는 원고를 로컬 디스크에 그대로 둔 채 브라우저 분할 화면에서 실시간으로 편집·컴파일하고, 사람이 쓴 문장과 에이전트가 수정한 문장을 단어 단위로 기록합니다.
 
 | 라벨 | 출처 | 기록 시점 | 저장 위치 |
 |------|------|-----------|-----------|
@@ -101,10 +107,10 @@
 ### 빠른 시작
 
 ```bash
-git clone https://github.com/inthree3/latex-live-preview.git
+git clone https://github.com/inthree3/galley.git
 cd /path/to/your-latex-project
 
-python3 /path/to/latex-live-preview/preview.py
+python3 /path/to/galley/preview.py
 ```
 
 실행하면 `http://127.0.0.1:23630`이 자동으로 열리고 `main.tex`가 즉시 컴파일됩니다.
@@ -121,7 +127,7 @@ python3 /path/to/latex-live-preview/preview.py
 논문 레포에 스크립트를 복사할 필요 없이 `--dir` 옵션으로 경로만 지정하면 됩니다.
 
 ```bash
-python3 /path/to/latex-live-preview/preview.py \
+python3 /path/to/galley/preview.py \
   --dir ~/papers/my-paper \
   --main main.tex \
   --max-pages 8
@@ -208,8 +214,8 @@ python3 provenance.py --dir ./paper sync
 ## 라이선스
 
 <p align="center">
-  <a href="https://github.com/inthree3/latex-live-preview">
-    <img src=".github/assets/footer.png" width="540" alt="LaTeX Live Preview illustration">
+  <a href="https://github.com/inthree3/galley">
+    <img src=".github/assets/footer.png" width="540" alt="Galley illustration">
   </a>
 </p>
 

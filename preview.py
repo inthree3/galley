@@ -35,26 +35,26 @@ PAGE = r"""<!doctype html>
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<title>LaTeX Live Preview</title>
+<title>Galley</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <style>
  :root{
-  --bg:#0d1117;--bg-elev:#161b22;--border:#21262d;--fg:#e6edf3;--muted:#8b949e;
-  --accent:#0073FF;--accent-hover:#1a82ff;--btn:#21262d;--btn-hover:#30363d;
-  --err-bg:#321318;--err-border:#8e2a34;--err-fg:#ffb4b4;--ok:#3fb950;--warn:#d29922;
-  --ed-bg:#0d1117;--ed-fg:#e6edf3;--ed-gutter:#0d1117;--ed-linenum:#484f58;
-  --ed-cursor:#58a6ff;--ed-sel:rgba(0,115,255,.28);--pdf-bg:#161b22;
-  --tok-cmd:#79c0ff;--tok-kw:#ff7b72;--tok-str:#a5d6ff;--tok-num:#d2a8ff;
-  --tok-com:#6e7681;--tok-br:#7ee787;--tok-atom:#ffa657;--tok-tag:#7ee787;
+  --bg:#13232c;--bg-elev:#192f36;--border:#32505a;--fg:#fff8ea;--muted:#acc5c6;
+  --accent:#ff4d00;--accent-hover:#ff792f;--btn:#203b43;--btn-hover:#1c5857;
+  --err-bg:#321318;--err-border:#8e2a34;--err-fg:#ffb4b4;--ok:#55b1af;--warn:#f6c627;
+  --ed-bg:var(--bg);--ed-fg:var(--fg);--ed-gutter:var(--bg);--ed-linenum:#83a1a7;
+  --ed-cursor:var(--accent);--ed-sel:rgba(255,77,0,.25);--pdf-bg:#193940;
+  --tok-cmd:#ffb143;--tok-kw:#ff9571;--tok-str:#98d9cf;--tok-num:#f6c627;
+  --tok-com:#93b4b5;--tok-br:#72ccc7;--tok-atom:#f6c627;--tok-tag:#ffa629;
  }
  html[data-theme="light"]{
-  --bg:#f6f8fa;--bg-elev:#eef1f5;--border:#d0d7de;--fg:#1f2328;--muted:#57606a;
-  --btn:#ffffff;--btn-hover:#eaeef2;
+  --bg:#fff9ee;--bg-elev:#fff3df;--border:#d7cbb9;--fg:#13232c;--muted:#486162;
+  --btn:#ffffff;--btn-hover:#ffe6be;--ok:#1c7574;--warn:#aa5600;
   --err-bg:#ffebe9;--err-border:#cf222e;--err-fg:#82071e;
-  --ed-bg:#ffffff;--ed-fg:#1f2328;--ed-gutter:#f6f8fa;--ed-linenum:#8c959f;
-  --ed-cursor:#0969da;--ed-sel:rgba(9,105,218,.18);--pdf-bg:#525659;
-  --tok-cmd:#0550ae;--tok-kw:#cf222e;--tok-str:#0a3069;--tok-num:#8250df;
-  --tok-com:#6e7781;--tok-br:#116329;--tok-atom:#953800;--tok-tag:#116329;
+  --ed-bg:#fffefa;--ed-linenum:#657776;
+  --ed-cursor:#a94d00;--pdf-bg:#1c5857;
+  --tok-cmd:#a04400;--tok-kw:#b43014;--tok-str:#1c5857;--tok-num:#865100;
+  --tok-com:#59716e;--tok-br:#126865;--tok-atom:#985200;--tok-tag:#a04400;
  }
  *{box-sizing:border-box}
  html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;font-size:12.5px;color:var(--fg);background:var(--bg)}
@@ -75,7 +75,7 @@ PAGE = r"""<!doctype html>
  button,select{background:var(--btn);color:var(--fg);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:500;cursor:pointer;line-height:1.25;transition:background .12s,border-color .12s}
  button:hover,select:hover{background:var(--btn-hover)}
  button:disabled{opacity:.55;cursor:default}
- button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+ button.primary{background:var(--accent);border-color:var(--accent);color:#080e10;font-weight:600}
  button.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
  button.icon{padding:4px 8px;min-width:26px}
  select{font-family:"SF Mono",Menlo,Monaco,Consolas,monospace;font-size:11.5px;padding-right:22px}
@@ -118,12 +118,12 @@ PAGE = r"""<!doctype html>
 <body>
 <div id="top">
  <div class="grp">
-  <span id="brand" title="LaTeX Live Preview">
+  <span id="brand" title="Galley">
    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-    <rect x="2" y="3" width="9" height="18" rx="2" fill="#0073FF"/>
-    <rect x="13" y="3" width="9" height="18" rx="2" stroke="#0073FF" stroke-width="2" fill="rgba(0,115,255,0.16)"/>
-    <path d="M5 8h3M5 11.5h3M5 15h2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
-   </svg>
+    <rect x="2" y="3" width="9" height="18" rx="2" fill="var(--accent)"/>
+    <rect x="13" y="3" width="9" height="18" rx="2" stroke="var(--accent)" stroke-width="2" fill="rgba(255,77,0,0.16)"/>
+    <path d="M5 8h3M5 11.5h3M5 15h2" stroke="#13232c" stroke-width="1.6" stroke-linecap="round"/>
+   </svg>Galley
   </span>
   <button id="toggle" title="Show/hide editor">Editor</button>
   <select id="file" aria-label="Active file"></select>
@@ -312,7 +312,7 @@ async function poll(){
     const s=await (await fetch('/status',{cache:'no-store'})).json();
     maxPages=s.maxPages;
     pdfStem=s.pdfStem||pdfStem;
-    document.title=`${s.main} — LaTeX Live Preview`;
+    document.title=`${s.main} — Galley`;
     const sel=$('file');
     const filesKey=JSON.stringify(s.files);
     if(filesKey!==lastFilesKey){
@@ -571,7 +571,7 @@ def main():
 
     threading.Thread(target=watcher, daemon=True).start()
     url = f"http://127.0.0.1:{args.port}"
-    print(f"LaTeX Live Preview: {url} (dir={ROOT}, main={MAIN})", flush=True)
+    print(f"Galley: {url} (dir={ROOT}, main={MAIN})", flush=True)
     if not args.no_open:
         webbrowser.open(url)
     http.server.ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
