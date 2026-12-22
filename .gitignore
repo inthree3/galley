@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.provenance/
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+*.toc
+*.synctex.gz
