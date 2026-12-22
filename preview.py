@@ -32,51 +32,114 @@ state = {"version": 0, "status": "compiling", "log": ""}
 lock = threading.Lock()
 
 PAGE = r"""<!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <title>LaTeX Live Preview</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <style>
+ :root{
+  --bg:#0d1117;--bg-elev:#161b22;--border:#21262d;--fg:#e6edf3;--muted:#8b949e;
+  --accent:#0073FF;--accent-hover:#1a82ff;--btn:#21262d;--btn-hover:#30363d;
+  --err-bg:#321318;--err-border:#8e2a34;--err-fg:#ffb4b4;--ok:#3fb950;--warn:#d29922;
+  --ed-bg:#0d1117;--ed-fg:#e6edf3;--ed-gutter:#0d1117;--ed-linenum:#484f58;
+  --ed-cursor:#58a6ff;--ed-sel:rgba(0,115,255,.28);--pdf-bg:#161b22;
+  --tok-cmd:#79c0ff;--tok-kw:#ff7b72;--tok-str:#a5d6ff;--tok-num:#d2a8ff;
+  --tok-com:#6e7681;--tok-br:#7ee787;--tok-atom:#ffa657;--tok-tag:#7ee787;
+ }
+ html[data-theme="light"]{
+  --bg:#f6f8fa;--bg-elev:#eef1f5;--border:#d0d7de;--fg:#1f2328;--muted:#57606a;
+  --btn:#ffffff;--btn-hover:#eaeef2;
+  --err-bg:#ffebe9;--err-border:#cf222e;--err-fg:#82071e;
+  --ed-bg:#ffffff;--ed-fg:#1f2328;--ed-gutter:#f6f8fa;--ed-linenum:#8c959f;
+  --ed-cursor:#0969da;--ed-sel:rgba(9,105,218,.18);--pdf-bg:#525659;
+  --tok-cmd:#0550ae;--tok-kw:#cf222e;--tok-str:#0a3069;--tok-num:#8250df;
+  --tok-com:#6e7781;--tok-br:#116329;--tok-atom:#953800;--tok-tag:#116329;
+ }
  *{box-sizing:border-box}
- html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px}
- body{display:flex;flex-direction:column;background:#525659}
- #top{display:flex;align-items:center;gap:10px;padding:6px 12px;background:#323639;color:#fff;flex-wrap:wrap}
- #top.err{background:#a33}
- #bar{flex:1;min-width:200px}
- .grp{display:flex;gap:4px;align-items:center;white-space:nowrap}
- button,select{background:#555;color:#fff;border:0;border-radius:4px;padding:3px 9px;font-size:13px;cursor:pointer}
- button:hover{background:#777}
- button:disabled{opacity:.6;cursor:default}
- #pct{min-width:44px;text-align:center}
- #save{min-width:72px;opacity:.8}
+ html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;font-size:12.5px;color:var(--fg);background:var(--bg)}
+ body{display:flex;flex-direction:column}
+ #top{display:flex;align-items:center;gap:10px;padding:7px 14px;background:var(--bg);border-bottom:1px solid var(--border);flex-wrap:wrap;z-index:2}
+ #top.err{background:var(--err-bg);border-bottom-color:var(--err-border)}
+ #brand{display:flex;align-items:center;gap:6px;margin-right:4px;font-weight:600;letter-spacing:-.01em;color:var(--fg)}
+ #brand svg{flex:none}
+ #bar{flex:1;min-width:180px;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+ #bar .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+ #bar.compiling .dot{background:var(--accent)}
+ #top.err #bar{color:var(--err-fg)}
+ #top.err #bar .dot{background:#f85149}
+ #errbox{display:none;background:var(--err-bg);border-bottom:1px solid var(--err-border);padding:8px 14px}
+ #errbox.open{display:block}
+ #errbox pre{margin:0;font:12px/1.45 "SF Mono",Menlo,Monaco,Consolas,monospace;color:var(--err-fg);white-space:pre-wrap;max-height:22vh;overflow:auto}
+ .grp{display:flex;gap:5px;align-items:center;white-space:nowrap}
+ button,select{background:var(--btn);color:var(--fg);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:500;cursor:pointer;line-height:1.25;transition:background .12s,border-color .12s}
+ button:hover,select:hover{background:var(--btn-hover)}
+ button:disabled{opacity:.55;cursor:default}
+ button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+ button.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
+ button.icon{padding:4px 8px;min-width:26px}
+ select{font-family:"SF Mono",Menlo,Monaco,Consolas,monospace;font-size:11.5px;padding-right:22px}
+ #pct{min-width:42px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums;font-size:11.5px}
+ #save{display:inline-flex;align-items:center;gap:5px;min-width:66px;color:var(--muted);font-size:11.5px;padding:2px 6px}
+ #save::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ok);display:inline-block}
+ #save.dirty::before{background:var(--warn)}
+ #save.saving::before{background:var(--accent)}
+ #save.fail::before{background:#f85149}
  #main{flex:1;display:flex;min-height:0}
- #edpane{width:50%;display:flex;flex-direction:column;background:#fff;min-width:0}
+ #edpane{width:48%;display:flex;flex-direction:column;background:var(--ed-bg);min-width:0}
  #edpane.hidden{display:none}
- #split{width:6px;cursor:col-resize;background:#3a3d40}
+ #split{width:5px;cursor:col-resize;background:var(--border);transition:background .15s}
+ #split:hover,#split.drag{background:var(--accent)}
  #edpane.hidden + #split{display:none}
- .CodeMirror{flex:1;height:auto;font:13px/1.5 Menlo,Monaco,Consolas,monospace}
- #pages{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px}
- canvas{background:#fff;box-shadow:0 1px 4px #0006;flex:none}
- pre{white-space:pre-wrap;color:#fdd;margin:6px 0 0;max-height:30vh;overflow:auto}
+ .CodeMirror{flex:1;height:auto;background:var(--ed-bg)!important;color:var(--ed-fg)!important;font:12.5px/1.62 "SF Mono",Menlo,Monaco,Consolas,monospace;padding:10px 0}
+ .CodeMirror-gutters{background:var(--ed-gutter)!important;border-right:1px solid var(--border)!important;padding-right:6px}
+ .CodeMirror-linenumber{color:var(--ed-linenum)!important;font-size:11.5px;padding:0 8px 0 12px}
+ .CodeMirror-cursor{border-left:1.5px solid var(--ed-cursor)!important}
+ .CodeMirror-selected{background:var(--ed-sel)!important}
+ .CodeMirror-line{padding-left:14px!important;padding-right:14px!important}
+ .cm-keyword{color:var(--tok-kw)!important}
+ .cm-tag{color:var(--tok-tag)!important}
+ .cm-bracket{color:var(--tok-br)!important}
+ .cm-atom{color:var(--tok-atom)!important}
+ .cm-number{color:var(--tok-num)!important}
+ .cm-string,.cm-string-2{color:var(--tok-str)!important}
+ .cm-comment{color:var(--tok-com)!important;font-style:italic}
+ .cm-builtin,.cm-variable-2,.cm-qualifier{color:var(--tok-cmd)!important}
+ .cm-meta{color:var(--tok-atom)!important}
+ .cm-error{color:#f85149!important}
+ #pages{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 24px;background:var(--pdf-bg)}
+ canvas{background:#fff;border-radius:3px;box-shadow:0 8px 30px rgba(0,0,0,.42),0 1px 3px rgba(0,0,0,.3);flex:none}
+ ::-webkit-scrollbar{width:9px;height:9px}
+ ::-webkit-scrollbar-track{background:transparent}
+ ::-webkit-scrollbar-thumb{background:rgba(139,148,158,.28);border-radius:5px;border:2px solid transparent;background-clip:content-box}
+ ::-webkit-scrollbar-thumb:hover{background:rgba(139,148,158,.5);background-clip:content-box}
 </style>
 </head>
 <body>
 <div id="top">
  <div class="grp">
+  <span id="brand" title="LaTeX Live Preview">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect x="2" y="3" width="9" height="18" rx="2" fill="#0073FF"/>
+    <rect x="13" y="3" width="9" height="18" rx="2" stroke="#0073FF" stroke-width="2" fill="rgba(0,115,255,0.16)"/>
+    <path d="M5 8h3M5 11.5h3M5 15h2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+   </svg>
+  </span>
   <button id="toggle" title="Show/hide editor">Editor</button>
-  <select id="file"></select>
-  <span id="save"></span>
+  <select id="file" aria-label="Active file"></select>
+  <span id="save">Saved</span>
  </div>
- <div id="bar">Loading…</div>
+ <div id="bar"><span class="dot"></span><span id="bartxt">Loading…</span></div>
  <div class="grp">
-  <button id="out" title="Zoom out">−</button>
+  <button id="out" class="icon" title="Zoom out">−</button>
   <span id="pct"></span>
-  <button id="in" title="Zoom in">+</button>
-  <button id="fit" title="Fit width">Fit width</button>
-  <button id="pdf" title="Compile latest edits and download PDF">Download PDF</button>
+  <button id="in" class="icon" title="Zoom in">+</button>
+  <button id="fit" title="Fit width">Fit</button>
+  <button id="theme" title="Toggle dark/light theme">Light</button>
+  <button id="pdf" class="primary" title="Compile latest edits and download PDF">Download PDF</button>
  </div>
 </div>
+<div id="errbox"><pre id="errlog"></pre></div>
 <div id="main">
  <div id="edpane"><textarea id="ed"></textarea></div>
  <div id="split"></div>
@@ -93,6 +156,15 @@ const store={
   set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 };
 
+// ── Theme ──────────────────────────────
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  $('theme').textContent=t==='dark'?'Light':'Dark';
+  store.set('theme',t);
+}
+applyTheme(store.get('theme','dark'));
+$('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
+
 // ── Editor ─────────────────────────────
 const cm=CodeMirror.fromTextArea($('ed'),{
   mode:'stex',
@@ -103,7 +175,7 @@ const cm=CodeMirror.fromTextArea($('ed'),{
 let cur=store.get('file',''),mtime=0,dirty=false,loading=false,timer=null;
 let lastFilesKey='',pdfStem='paper',maxPages=null;
 const saveEl=$('save');
-function mark(t){saveEl.textContent=t}
+function mark(t,cls){saveEl.textContent=t;saveEl.className=cls||'';}
 
 async function load(f){
   const r=await fetch('/src?file='+encodeURIComponent(f),{cache:'no-store'});
@@ -118,7 +190,7 @@ async function load(f){
 async function save(force){
   clearTimeout(timer);
   if((!dirty&&!force)||!cur)return;
-  mark('Saving…');
+  mark('Saving…','saving');
   const r=await fetch('/src?file='+encodeURIComponent(cur)+(force?'&force=1':''),
     {method:'POST',headers:{'X-Base-Mtime':String(mtime)},body:cm.getValue()});
   if(r.status===409){
@@ -127,13 +199,13 @@ async function save(force){
     }
     return load(cur);
   }
-  if(!r.ok){mark('Save failed');return;}
+  if(!r.ok){mark('Save failed','fail');return;}
   const j=await r.json();mtime=j.mtime;dirty=false;mark('Saved');
 }
 
 cm.on('change',()=>{
   if(loading)return;
-  dirty=true;mark('Modified');
+  dirty=true;mark('Modified','dirty');
   clearTimeout(timer);timer=setTimeout(save,800);
 });
 $('file').onchange=async e=>{await save();load(e.target.value);};
@@ -147,11 +219,13 @@ if(store.get('ed','1')==='0')$('edpane').classList.add('hidden');
 // Drag divider to resize panes
 $('split').onmousedown=e=>{
   e.preventDefault();
+  $('split').classList.add('drag');
   const mv=ev=>{
     const w=Math.min(85,Math.max(15,ev.clientX/innerWidth*100));
     $('edpane').style.width=w+'%';
   };
   const up=()=>{
+    $('split').classList.remove('drag');
     removeEventListener('mousemove',mv);
     removeEventListener('mouseup',up);
     cm.refresh();draw();
@@ -161,16 +235,19 @@ $('split').onmousedown=e=>{
 };
 
 // ── PDF Preview ────────────────────────
-let shown=-1,pdf=null,zoom=parseFloat(store.get('zoom','1'))||1;
-const box=$('pages'),top_=$('top'),bar=$('bar');
+let shown=-1,pdf=null;
+const savedZoom=store.get('zoom','');
+let zoom=savedZoom?parseFloat(savedZoom)||1:null;
+const box=$('pages'),top_=$('top'),bar=$('bar'),barTxt=$('bartxt'),errBox=$('errbox'),errLog=$('errlog');
 
 async function draw(){
   if(!pdf)return;
-  $('pct').textContent=Math.round(zoom*100)+'%';
+  const z=zoom||1;
+  $('pct').textContent=Math.round(z*100)+'%';
   const dpr=devicePixelRatio||1,frag=document.createDocumentFragment();
   const yr=box.scrollTop/Math.max(1,box.scrollHeight);
   for(let i=1;i<=pdf.numPages;i++){
-    const p=await pdf.getPage(i),vp=p.getViewport({scale:zoom*dpr*96/72});
+    const p=await pdf.getPage(i),vp=p.getViewport({scale:z*dpr*96/72});
     const c=document.createElement('canvas');
     c.width=vp.width;c.height=vp.height;c.style.width=(vp.width/dpr)+'px';
     await p.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
@@ -179,18 +256,20 @@ async function draw(){
   box.replaceChildren(frag);
   box.scrollTop=yr*box.scrollHeight;
 }
-function setZoom(z){
+function setZoom(z,persist=true){
   zoom=Math.min(4,Math.max(0.3,Math.round(z*100)/100));
-  store.set('zoom',zoom);draw();
+  if(persist)store.set('zoom',zoom);
+  draw();
 }
-async function fitWidth(){
+async function fitWidth(persist=true){
   if(!pdf)return;
   const p=await pdf.getPage(1);
-  setZoom((box.clientWidth-40)/p.getViewport({scale:96/72}).width);
+  const avail=Math.max(200,box.clientWidth-48);
+  setZoom(avail/p.getViewport({scale:96/72}).width,persist);
 }
-$('in').onclick=()=>setZoom(zoom*1.2);
-$('out').onclick=()=>setZoom(zoom/1.2);
-$('fit').onclick=fitWidth;
+$('in').onclick=()=>setZoom((zoom||1)*1.15);
+$('out').onclick=()=>setZoom((zoom||1)/1.15);
+$('fit').onclick=()=>fitWidth(true);
 
 // ── PDF Download ───────────────────────
 async function downloadPdf(){
@@ -220,9 +299,11 @@ $('pdf').onclick=downloadPdf;
 function updatePageBar(n,updated){
   const over=maxPages!==null&&n>maxPages;
   top_.className=over?'err':'';
+  bar.className='';
+  errBox.className='';
   const suffix=over?` — exceeds ${maxPages}-page limit!`:'';
   const tail=updated?` · Updated ${updated}`:'';
-  bar.textContent=`${n} ${n===1?'page':'pages'}${suffix}${tail}`;
+  barTxt.textContent=`${n} ${n===1?'page':'pages'}${suffix}${tail}`;
 }
 
 // ── Status Polling ─────────────────────
@@ -243,22 +324,29 @@ async function poll(){
     if(cur&&!dirty&&s.mtimes[cur]&&s.mtimes[cur]!==mtime)await load(cur);
     if(s.status==='error'){
       top_.className='err';
-      bar.innerHTML='Compile error (showing previous PDF)<pre></pre>';
-      bar.querySelector('pre').textContent=s.log;
+      bar.className='';
+      barTxt.textContent='Compile error (showing previous PDF)';
+      errLog.textContent=s.log;
+      errBox.className='open';
     }else if(s.status==='compiling'){
       top_.className='';
-      bar.textContent='Compiling…';
+      bar.className='compiling';
+      errBox.className='';
+      barTxt.textContent='Compiling…';
     }else if(s.version!==shown){
       shown=s.version;
       pdf=await pdfjsLib.getDocument('/pdf?v='+s.version).promise;
-      await draw();
+      if(zoom===null)await fitWidth(false);
+      else await draw();
       updatePageBar(pdf.numPages,new Date().toLocaleTimeString());
     }else if(top_.className==='err'&&pdf&&(maxPages===null||pdf.numPages<=maxPages)){
       updatePageBar(pdf.numPages,'');
     }
   }catch(e){
     top_.className='err';
-    bar.textContent='Preview server disconnected';
+    bar.className='';
+    errBox.className='';
+    barTxt.textContent='Preview server disconnected';
   }
   setTimeout(poll,700);
 }

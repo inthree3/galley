@@ -1,32 +1,102 @@
-# latex-live-preview
+<!-- <CENTERED SECTION FOR GITHUB DISPLAY> -->
 
-[English](#english) · [한국어](#한국어)
+<div align="center">
 
----
+[![LaTeX Live Preview](./.github/assets/hero.png)](https://github.com/inthree3/latex-live-preview)
 
-## English
+</div>
 
-A zero-dependency local split-pane LaTeX editor with live PDF preview and word-level **user vs. agent** authorship provenance tracking.
+> A zero-dependency local split-pane LaTeX editor with live `tectonic` PDF preview and word-level **user vs. agent** authorship provenance tracking.
 
-Built for writing papers side-by-side with coding agents (Claude Code, Codex, etc.): edit directly in a browser tab while an agent edits the same `.tex`/`.bib` files on disk, watch the PDF recompile automatically with `tectonic`, and keep a clear record of which words you wrote vs. which words the agent wrote.
+> [!TIP]
+>
+> Built for writing papers side-by-side with AI coding agents (Claude Code, Codex, and friends).
+>
+> | [<img alt="GitHub Follow" src="https://img.shields.io/github/followers/inthree3?style=flat-square&logo=github&labelColor=black&color=24292f" width="156px" />](https://github.com/inthree3) | Follow [@inthree3](https://github.com/inthree3) on GitHub for more research & developer tools. |
+> | :----- | :----- |
+> | [<img alt="Star Repo" src="https://img.shields.io/badge/star-latex--live--preview-0073FF?style=flat-square&logo=github&logoColor=white&labelColor=black" width="156px" />](https://github.com/inthree3/latex-live-preview) | If this saves you time while drafting papers, consider starring the repository. |
+> | [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-5865F2?style=flat-square&logo=github&logoColor=white&labelColor=black" width="156px" />](https://github.com/inthree3/latex-live-preview/issues) | Share ideas, edge cases, or bug reports on GitHub Issues. |
 
-### Features
+<div align="center">
 
-- **Side-by-side browser editor & live PDF preview** — CodeMirror 5 on the left, pdf.js on the right, with a resizable divider, zoom / fit-width controls, and a toggleable editor pane.
-- **Auto-save & instant recompile** — Edits auto-save after 800 ms (or `Cmd-S` / `Ctrl-S`), triggering `tectonic --keep-logs` and refreshing the PDF preview.
-- **External change detection & conflict guard** — Changes made by another editor or AI agent are picked up automatically; if both sides edit the same file, you're prompted to overwrite or reload instead of silently losing work.
-- **Optional page-limit warning** — Pass `--max-pages N` to highlight the top bar whenever the compiled PDF exceeds `N` pages.
-- **One-click PDF download** — Flushes unsaved edits, waits for the latest compile, and downloads a timestamped PDF.
-- **Word-level authorship provenance (`provenance.py`)** — Tracks every `.tex`/`.bib` token in `<project>/.provenance/`:
-  - `user` — saved through the browser editor
-  - `agent` — changed externally on disk
-  - `pre` — already present when tracking began
-- **Zero Python dependencies** — Standard library only (loads CodeMirror 5 and pdf.js from cdnjs in the browser).
+[![Python](https://img.shields.io/badge/python-3.8%2B-0073FF?labelColor=black&logo=python&logoColor=white&style=flat-square)](#prerequisites)
+[![Dependencies](https://img.shields.io/badge/dependencies-zero-0073FF?labelColor=black&style=flat-square)](#features)
+[![Engine](https://img.shields.io/badge/engine-tectonic-0073FF?labelColor=black&style=flat-square)](https://tectonic-typesetting.github.io/)
+[![GitHub Stars](https://img.shields.io/github/stars/inthree3/latex-live-preview?color=0073FF&labelColor=black&style=flat-square)](https://github.com/inthree3/latex-live-preview/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/inthree3/latex-live-preview?color=0073FF&labelColor=black&style=flat-square)](https://github.com/inthree3/latex-live-preview/network/members)
+[![GitHub Issues](https://img.shields.io/github/issues/inthree3/latex-live-preview?color=0073FF&labelColor=black&style=flat-square)](https://github.com/inthree3/latex-live-preview/issues)
+[![License](https://img.shields.io/badge/license-MIT-white?labelColor=black&style=flat-square)](#license)
 
-### Requirements
+[🇺🇸 English](README.md) | [🇰🇷 한국어](README.ko.md)
 
-- Python 3.8+
-- [tectonic](https://tectonic-typesetting.github.io/) available on `PATH`
+</div>
+
+<!-- </CENTERED SECTION FOR GITHUB DISPLAY> -->
+
+| Editor & Live PDF Preview (Dark) | Editor & Live PDF Preview (Light) |
+|:---:|:---:|
+| ![Editor and Live PDF Preview in Dark Mode](.github/assets/preview-overview.png) | ![Editor and Live PDF Preview in Light Mode](.github/assets/preview-light.png) |
+
+| Page-Limit Warning (`--max-pages`) | Compile Error Drawer (Previous PDF Preserved) |
+|:---:|:---:|
+| ![Page-Limit Warning Banner](.github/assets/preview-page-limit.png) | ![Compile Error Drawer](.github/assets/preview-compile-error.png) |
+
+<div align="center">
+
+| Authorship Provenance CLI (`provenance.py`) |
+|:---:|
+| <img alt="Authorship Provenance CLI Output" src=".github/assets/preview-provenance.png" width="760px" /> |
+
+</div>
+
+> **Run `python3 /path/to/latex-live-preview/preview.py` from any LaTeX project directory to launch the editor at `http://127.0.0.1:23630` with zero Python setup.**
+
+## Overview
+
+**LaTeX Live Preview** keeps your manuscript local on disk while giving you a fast split-pane browser editor and an auditable history of every human vs. agent edit.
+
+| Label | Source | Recorded When | Data Location |
+|-------|--------|---------------|---------------|
+| `user` | Browser editor (`preview.py`) | Edits saved via `POST /src` on `127.0.0.1` | `<project>/.provenance/<file>.json` |
+| `agent` | External disk edits | Changes detected by the watcher or `provenance.py sync` | `<project>/.provenance/<file>.json` |
+| `pre` | Initial snapshot | Content that already existed when tracking started | `<project>/.provenance/<file>.json` |
+
+### Why "user vs. agent" provenance?
+
+When coding agents edit `.tex` and `.bib` files directly in your repo, `git diff` alone quickly blurs which sentences came from you and which came from an agent. `provenance.py` diffs every change at **token granularity** (`difflib.SequenceMatcher(autojunk=False)`), preserving the original author on unchanged tokens so you can always answer *"which lines did I actually write?"*.
+
+## Contents
+
+- [Overview](#overview)
+- [Features](#features)
+- [Installation](#installation)
+  - [Quick Start](#quick-start)
+  - [Prerequisites](#prerequisites)
+  - [Running from Any Project](#running-from-any-project)
+- [Usage](#usage)
+  - [Basic Commands](#basic-commands)
+  - [CLI Options](#cli-options)
+  - [Provenance Tracking](#provenance-tracking)
+  - [Working Side-by-Side with Agents](#working-side-by-side-with-agents)
+  - [Security](#security)
+- [Contributing](#contributing)
+- [Acknowledgments](#acknowledgments)
+- [License](#license)
+
+## Features
+
+- **Split-pane live editor** — CodeMirror 5 with LaTeX (`stex`) syntax highlighting on the left, pdf.js canvas rendering on the right, and a draggable divider.
+- **Dark & light themes** — Obsidian dark theme by default with a one-click toggle to light mode.
+- **Auto-fit-width & zoom controls** — Automatically scales the PDF to fit the preview pane on first load, with `−`, `+`, and `Fit` controls persisted in `localStorage`.
+- **Auto-save & instant `tectonic` recompile** — Saves 800 ms after typing (or `Cmd-S` / `Ctrl-S`), runs `tectonic --keep-logs`, and hot-refreshes the PDF.
+- **External change detection & conflict guard** — Picks up agent edits automatically; concurrent writes return HTTP `409` and prompt you to overwrite or reload instead of silently dropping work.
+- **Compile error drawer** — Shows the tail of the `tectonic` error log in a collapsible crimson drawer while keeping the last successful PDF visible underneath.
+- **Optional page-limit warning** — Pass `--max-pages N` to highlight the top bar whenever the compiled PDF exceeds `N` pages (handy for conference submissions).
+- **One-click PDF download** — Flushes unsaved edits, waits for compilation to finish, and downloads `<stem>-YYYYMMDD-HHMM.pdf`.
+- **Word-level authorship provenance** — Tracks `.tex` and `.bib` files per token in `<project>/.provenance/` with a companion CLI (`stats`, `show`, `sync`).
+- **Zero Python dependencies** — Standard library only (`http.server`, `difflib`, `subprocess`, `threading`). CodeMirror 5 and pdf.js load from cdnjs in the browser.
+
+## Installation
 
 ### Quick Start
 
@@ -37,129 +107,116 @@ cd /path/to/your-latex-project
 python3 /path/to/latex-live-preview/preview.py
 ```
 
-Or pass the project directory explicitly:
+That's it. Your browser opens `http://127.0.0.1:23630` and compiles `main.tex` immediately.
+
+### Prerequisites
+
+- **Python 3.8+**
+- **[tectonic](https://tectonic-typesetting.github.io/)** available on `PATH`
+  - macOS: `brew install tectonic`
+  - Linux / Cargo: see the [Tectonic installation guide](https://tectonic-typesetting.github.io/book/latest/installation/index.html)
+
+### Running from Any Project
+
+You never need to copy scripts into your paper repository. Point `--dir` at any manuscript folder:
 
 ```bash
-python3 preview.py --dir /path/to/your-latex-project --main main.tex --max-pages 8
+python3 /path/to/latex-live-preview/preview.py \
+  --dir ~/papers/my-paper \
+  --main main.tex \
+  --max-pages 8
 ```
 
-Then open `http://127.0.0.1:23630` (opened automatically unless `--no-open` is passed).
+## Usage
+
+### Basic Commands
+
+```bash
+# Watch current directory and compile main.tex
+python3 preview.py
+
+# Watch a different project with a custom main file and page limit
+python3 preview.py --dir ./paper --main thesis.tex --max-pages 12
+
+# Run on a custom port without opening a browser tab
+python3 preview.py --dir ./paper --port 8080 --no-open
+```
 
 ### CLI Options
 
 | Flag | Default | Description |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | `--dir PATH` | current directory | LaTeX project directory to watch and serve |
 | `--main FILE` | `main.tex` | Main `.tex` file path relative to `--dir` |
 | `--max-pages N` | *(none)* | Highlight the status bar when the PDF exceeds `N` pages |
-| `--port PORT` | `23630` | Localhost port to bind |
+| `--port PORT` | `23630` | Localhost port to bind (`127.0.0.1`) |
 | `--no-open` | `false` | Do not open the browser automatically |
 
 ### Provenance Tracking
 
-`preview.py` automatically updates `<project>/.provenance/` whenever you save in the browser (`user`) or when an external edit is detected (`agent`).
-
-Inspect provenance from the command line:
+Every save through `preview.py` is recorded as `user`; every external disk modification detected by the watcher is recorded as `agent`. State lives inside `<project>/.provenance/` so your `.tex` files stay completely untouched.
 
 ```bash
+# Word-count breakdown per file
+python3 provenance.py --dir ./paper stats
+
 # Show only user-authored spans with line numbers and timestamps
-python3 provenance.py --dir /path/to/your-latex-project show main.tex
+python3 provenance.py --dir ./paper show main.tex
 
 # Show all spans (user, agent, pre)
-python3 provenance.py --dir /path/to/your-latex-project show main.tex --all
+python3 provenance.py --dir ./paper show main.tex --all
 
-# Print word-count breakdown per file
-python3 provenance.py --dir /path/to/your-latex-project stats
-
-# Manually sync external edits as `agent`
-python3 provenance.py --dir /path/to/your-latex-project sync
+# Manually record unlogged external edits as `agent`
+python3 provenance.py --dir ./paper sync
 ```
 
-Tip: add `.provenance/` to your paper repository's `.gitignore` if you want to keep authorship logs local.
+> **Tip**: Add `.provenance/` to your paper repository's `.gitignore` if you want to keep attribution logs local.
 
-### Security Note
+### Working Side-by-Side with Agents
 
-The server binds strictly to `127.0.0.1` and validates paths against the project root and `Origin` headers on `POST /src`. It is intended for local single-user use only.
+1. Launch `preview.py` pointing at your paper folder.
+2. Keep the browser tab open next to your terminal / coding agent.
+3. Edit directly in the browser tab when drafting or polishing prose (`user`).
+4. Let your agent revise sections, tables, or citations directly on disk (`agent`).
+5. Review the PDF live, and run `provenance.py show main.tex` whenever you want to verify what you wrote yourself.
 
----
+### Security
 
-## 한국어
+- Binds strictly to **`127.0.0.1`** (never exposed on `0.0.0.0`).
+- Validates all read/write paths against the project root with `os.path.commonpath`.
+- Rejects cross-origin `POST /src` requests by checking the `Origin` header against `Host`.
+- Restricts editing and serving to `.tex` / `.bib` sources and the single compiled output PDF.
 
-파이썬 외부 패키지 없이 실행되는 로컬 분할 화면 LaTeX 편집기입니다. 브라우저 탭에서 논문을 편집하면 오른쪽 PDF 미리보기가 실시간으로 갱신되며, 단어 단위로 **사용자(`user`)와 에이전트(`agent`) 작성 구간을 구분해 기록**합니다.
+## Contributing
 
-코딩 에이전트(Claude Code, Codex 등)와 나란히 논문을 쓸 때 유용합니다. 브라우저 탭에서는 내가 직접 글을 쓰고, 에이전트가 디스크의 `.tex`/`.bib` 파일을 수정해도 자동으로 감지·재컴파일하며, 어떤 단어를 누가 썼는지 기록으로 남길 수 있습니다.
+Contributions are welcome!
 
-### 주요 기능
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/my-change`)
+3. Commit your changes
+4. Push the branch and open a Pull Request
 
-- **분할 편집기 & 실시간 PDF 미리보기** — 왼쪽 CodeMirror 5 편집기, 오른쪽 pdf.js 뷰어. 분할선 드래그, 확대/축소, 폭 맞춤, 편집기 숨김/표시 지원.
-- **자동 저장 & 자동 컴파일** — 수정 후 0.8초 뒤(또는 `Cmd-S` / `Ctrl-S`) 자동 저장되며 `tectonic --keep-logs`로 다시 컴파일해 PDF를 갱신합니다.
-- **외부 변경 감지 & 충돌 방지** — 에이전트나 다른 편집기가 파일을 바꾸면 자동으로 편집기·미리보기에 반영됩니다. 동시에 수정된 경우 덮어쓰기/불러오기를 묻습니다.
-- **선택적 페이지 제한 경고** — `--max-pages N`을 지정하면 PDF가 `N`페이지를 넘을 때 상단 바가 빨간색 경고로 바뀝니다.
-- **PDF 다운로드** — 저장되지 않은 내용을 저장·재컴파일한 뒤 타임스탬프가 붙은 PDF를 내려받습니다.
-- **단어 단위 작성자 기록 (`provenance.py`)** — `.tex`/`.bib` 변경을 `<프로젝트>/.provenance/`에 기록합니다:
-  - `user` — 브라우저 편집기에서 저장한 내용
-  - `agent` — 디스크에서 외부(에이전트 등)가 수정한 내용
-  - `pre` — 추적을 시작하기 전부터 있던 내용
-- **파이썬 의존성 없음** — 표준 라이브러리만 사용합니다 (CodeMirror 5와 pdf.js는 브라우저에서 cdnjs로 로드).
+Keep changes focused and preserve the zero-dependency Python standard library design.
 
-### 요구 사항
+## Acknowledgments
 
-- Python 3.8 이상
-- `PATH`에 설치된 [tectonic](https://tectonic-typesetting.github.io/)
-
-### 빠른 시작
-
-```bash
-git clone https://github.com/inthree3/latex-live-preview.git
-cd /path/to/your-latex-project
-
-python3 /path/to/latex-live-preview/preview.py
-```
-
-또는 프로젝트 경로를 직접 지정해 실행할 수 있습니다:
-
-```bash
-python3 preview.py --dir /path/to/your-latex-project --main main.tex --max-pages 8
-```
-
-실행하면 `http://127.0.0.1:23630`이 자동으로 열립니다 (`--no-open`으로 비활성화 가능).
-
-### CLI 옵션
-
-| 옵션 | 기본값 | 설명 |
-| --- | --- | --- |
-| `--dir PATH` | 현재 디렉토리 | 감시·서빙할 LaTeX 프로젝트 폴더 |
-| `--main FILE` | `main.tex` | `--dir` 기준 메인 `.tex` 파일 경로 |
-| `--max-pages N` | *(없음)* | PDF가 `N`페이지를 넘으면 상단 바에 경고 표시 |
-| `--port PORT` | `23630` | 로컬 서버 포트 |
-| `--no-open` | `false` | 브라우저 자동 열기 끄기 |
-
-### 작성자 기록(Provenance) 확인
-
-브라우저 편집기에서 저장한 변경은 `user`로, 외부에서 디스크가 수정된 변경은 `agent`로 `<프로젝트>/.provenance/`에 자동 기록됩니다.
-
-```bash
-# 내가 직접 쓴 구간만 줄 번호·시각과 함께 보기
-python3 provenance.py --dir /path/to/your-latex-project show main.tex
-
-# 전체 작성자 구간(user, agent, pre) 보기
-python3 provenance.py --dir /path/to/your-latex-project show main.tex --all
-
-# 파일별 작성자 단어 수·비율 통계
-python3 provenance.py --dir /path/to/your-latex-project stats
-
-# 외부 변경 사항을 수동으로 agent로 기록
-python3 provenance.py --dir /path/to/your-latex-project sync
-```
-
-팁: 논문 레포지토리에서는 `.provenance/`를 `.gitignore`에 추가해 로컬에만 보관하는 것을 권장합니다.
-
-### 보안 참고
-
-서버는 `127.0.0.1`에만 바인딩되며, 프로젝트 루트 밖 경로 접근과 `POST /src`의 교차 출처 요청을 차단합니다. 로컬 단일 사용자 환경을 전제로 설계되었습니다.
-
----
+- [Tectonic](https://tectonic-typesetting.github.io/) for fast, self-contained LaTeX compilation
+- [CodeMirror 5](https://codemirror.net/5/) for the browser LaTeX editor
+- [PDF.js](https://mozilla.github.io/pdf.js/) for crisp client-side PDF rendering
+- README layout inspired by [junhoyeo/tokscale](https://github.com/junhoyeo/tokscale)
 
 ## License
 
-MIT
+<p align="center">
+  <a href="https://github.com/inthree3/latex-live-preview">
+    <img src=".github/assets/footer.png" width="540" alt="LaTeX Live Preview illustration">
+  </a>
+</p>
+
+<p align="center">
+  <strong>MIT © <a href="https://github.com/inthree3">inthree3</a></strong>
+</p>
+
+Released under the [MIT License](LICENSE).
+
+If you find this project useful, **please consider starring it ⭐** or [following @inthree3 on GitHub](https://github.com/inthree3).
