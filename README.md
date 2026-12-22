@@ -6,34 +6,34 @@
 
 </div>
 
-> A zero-dependency local split-pane LaTeX editor with live `tectonic` PDF preview and word-level **user vs. agent** authorship provenance tracking.
+**Galley** is a local LaTeX editor. Write on the left, proofread the live PDF on the right, and trace edits word by word.
 
-> [!TIP]
->
-> Built for writing papers side-by-side with AI coding agents (Claude Code, Codex, and friends).
->
-> | [<img alt="GitHub Follow" src="https://img.shields.io/github/followers/inthree3?style=flat-square&logo=github&labelColor=black&color=24292f" width="156px" />](https://github.com/inthree3) | Follow [@inthree3](https://github.com/inthree3) on GitHub for more research & developer tools. |
-> | :----- | :----- |
-> | [<img alt="Star Repo" src="https://img.shields.io/badge/star-Galley-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=black" width="156px" />](https://github.com/inthree3/galley) | If this saves you time while drafting papers, consider starring the repository. |
-> | [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-1C5857?style=flat-square&logo=github&logoColor=white&labelColor=black" width="156px" />](https://github.com/inthree3/galley/issues) | Share ideas, edge cases, or bug reports on GitHub Issues. |
+Working with Claude Code or Codex? Keep Galley open while your agent edits the files. The PDF updates as you work.
+
+| [<img alt="GitHub Follow" src="https://img.shields.io/github/followers/inthree3?style=flat-square&logo=github&labelColor=102A43&color=FFCA28" width="156px" />](https://github.com/inthree3) | Follow **@inthree3** on GitHub for more research & developer tools. |
+| :----- | :----- |
+| [<img alt="Star Repo" src="https://img.shields.io/badge/star-Galley-FFCA28?style=flat-square&logo=github&logoColor=white&labelColor=102A43" width="156px" />](https://github.com/inthree3/galley) | If this saves you time while drafting papers, consider starring the repository. |
+| [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-FFCA28?style=flat-square&logo=github&logoColor=white&labelColor=102A43" width="156px" />](https://github.com/inthree3/galley/issues) | Share ideas, edge cases, or bug reports on GitHub Issues. |
 
 <div align="center">
 
-[![Python](https://img.shields.io/badge/python-3.8%2B-FF4D00?labelColor=black&logo=python&logoColor=white&style=flat-square)](#prerequisites)
-[![Dependencies](https://img.shields.io/badge/dependencies-zero-FF4D00?labelColor=black&style=flat-square)](#features)
-[![Engine](https://img.shields.io/badge/engine-tectonic-FF4D00?labelColor=black&style=flat-square)](https://tectonic-typesetting.github.io/)
-[![GitHub Stars](https://img.shields.io/github/stars/inthree3/galley?color=FF4D00&labelColor=black&style=flat-square)](https://github.com/inthree3/galley/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/inthree3/galley?color=FF4D00&labelColor=black&style=flat-square)](https://github.com/inthree3/galley/network/members)
-[![GitHub Issues](https://img.shields.io/github/issues/inthree3/galley?color=FF4D00&labelColor=black&style=flat-square)](https://github.com/inthree3/galley/issues)
-[![License](https://img.shields.io/badge/license-MIT-white?labelColor=black&style=flat-square)](#license)
+[![Python](https://img.shields.io/badge/python-3.8%2B-FFCA28?labelColor=102A43&logo=python&logoColor=white&style=flat-square)](#prerequisites)
+[![Dependencies](https://img.shields.io/badge/python%20packages-0-FFCA28?labelColor=102A43&style=flat-square)](#features)
+[![Engine](https://img.shields.io/badge/engine-tectonic-FFCA28?labelColor=102A43&style=flat-square)](https://tectonic-typesetting.github.io/)
+[![GitHub Stars](https://img.shields.io/github/stars/inthree3/galley?color=FFCA28&labelColor=102A43&style=flat-square)](https://github.com/inthree3/galley/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/inthree3/galley?color=FFCA28&labelColor=102A43&style=flat-square)](https://github.com/inthree3/galley/network/members)
+[![GitHub Issues](https://img.shields.io/github/issues/inthree3/galley?color=FFCA28&labelColor=102A43&style=flat-square)](https://github.com/inthree3/galley/issues)
+[![License](https://img.shields.io/badge/license-MIT-FFCA28?labelColor=102A43&style=flat-square)](#license)
 
-[🇺🇸 English](README.md) | [🇰🇷 한국어](README.ko.md)
+[![English](https://img.shields.io/badge/English-FFCA28?style=flat-square)](README.md) [![한국어](https://img.shields.io/badge/한국어-FFCA28?style=flat-square)](README.ko.md)
 
 </div>
 
 <!-- </CENTERED SECTION FOR GITHUB DISPLAY> -->
 
-[Read the sample paper](examples/berkeley/main.tex) or try it from the repository root.
+[![Sample paper](https://img.shields.io/badge/Sample%20paper-FFCA28?style=flat-square)](examples/berkeley/main.tex) [![Prerequisites](https://img.shields.io/badge/Prerequisites-FFCA28?style=flat-square)](#prerequisites)
+
+With Python and Tectonic installed, open the sample paper from the repository root.
 
 ```bash
 python3 preview.py --dir examples/berkeley
@@ -55,11 +55,11 @@ python3 preview.py --dir examples/berkeley
 
 </div>
 
-> **Run `python3 /path/to/galley/preview.py` from any LaTeX project directory to launch the editor at `http://127.0.0.1:23630` with zero Python setup.**
+> To open your own paper, run `python3 /path/to/galley/preview.py` in the folder containing `main.tex`. No pip install required.
 
 ## Overview
 
-**Galley** keeps your manuscript local on disk while giving you a fast split-pane browser editor and an auditable history of every human vs. agent edit.
+Galley keeps your manuscript on disk. It labels edits by **where they were saved**. Even your own edits in another editor count as `agent`.
 
 | Label | Source | Recorded When | Data Location |
 |-------|--------|---------------|---------------|
@@ -69,7 +69,7 @@ python3 preview.py --dir examples/berkeley
 
 ### Why "user vs. agent" provenance?
 
-When coding agents edit `.tex` and `.bib` files directly in your repo, `git diff` alone quickly blurs which sentences came from you and which came from an agent. `provenance.py` diffs every change at **token granularity** (`difflib.SequenceMatcher(autojunk=False)`), preserving the original author on unchanged tokens so you can always answer *"which lines did I actually write?"*.
+Suppose you write a paragraph in Galley and an agent revises one phrase on disk. `provenance.py` compares the two versions token by token. The new words get the `agent` label, while the words you kept retain their `user` label.
 
 ## Contents
 
@@ -92,7 +92,7 @@ When coding agents edit `.tex` and `.bib` files directly in your repo, `git diff
 ## Features
 
 - **Split-pane live editor** — CodeMirror 5 with LaTeX (`stex`) syntax highlighting on the left, pdf.js canvas rendering on the right, and a draggable divider.
-- **Dark & light themes** — Obsidian dark theme by default with a one-click toggle to light mode.
+- **Dark & light themes** — Deep navy dark theme by default with a one-click toggle to light mode.
 - **Auto-fit-width & zoom controls** — Automatically scales the PDF to fit the preview pane on first load, with `−`, `+`, and `Fit` controls persisted in `localStorage`.
 - **Auto-save & instant `tectonic` recompile** — Saves 800 ms after typing (or `Cmd-S` / `Ctrl-S`), runs `tectonic --keep-logs`, and hot-refreshes the PDF.
 - **External change detection & conflict guard** — Picks up agent edits automatically; concurrent writes return HTTP `409` and prompt you to overwrite or reload instead of silently dropping work.
@@ -215,7 +215,7 @@ Keep changes focused and preserve the zero-dependency Python standard library de
 
 <p align="center">
   <a href="https://github.com/inthree3/galley">
-    <img src=".github/assets/footer.png" width="540" alt="Galley illustration">
+    <img src=".github/assets/footer.png" width="540" alt="A black cat watching a pen mark up a galley proof in gold ink">
   </a>
 </p>
 

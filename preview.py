@@ -39,22 +39,22 @@ PAGE = r"""<!doctype html>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <style>
  :root{
-  --bg:#13232c;--bg-elev:#192f36;--border:#32505a;--fg:#fff8ea;--muted:#acc5c6;
-  --accent:#ff4d00;--accent-hover:#ff792f;--btn:#203b43;--btn-hover:#1c5857;
-  --err-bg:#321318;--err-border:#8e2a34;--err-fg:#ffb4b4;--ok:#55b1af;--warn:#f6c627;
-  --ed-bg:var(--bg);--ed-fg:var(--fg);--ed-gutter:var(--bg);--ed-linenum:#83a1a7;
-  --ed-cursor:var(--accent);--ed-sel:rgba(255,77,0,.25);--pdf-bg:#193940;
-  --tok-cmd:#ffb143;--tok-kw:#ff9571;--tok-str:#98d9cf;--tok-num:#f6c627;
-  --tok-com:#93b4b5;--tok-br:#72ccc7;--tok-atom:#f6c627;--tok-tag:#ffa629;
+  --bg:#102a43;--bg-elev:#163855;--border:#385976;--fg:#faf8f2;--muted:#b3c9dd;
+  --accent:#ffca28;--accent-hover:#ffda69;--btn:#214565;--btn-hover:#285578;
+  --err-bg:#321318;--err-border:#8e2a34;--err-fg:#ffb4b4;--ok:#65d5b0;--warn:#ffca28;
+  --ed-bg:var(--bg);--ed-fg:var(--fg);--ed-gutter:var(--bg);--ed-linenum:#8daac3;
+  --ed-cursor:var(--accent);--ed-sel:rgba(255,202,40,.25);--pdf-bg:#183d5e;
+  --tok-cmd:#ffce46;--tok-kw:#ffe092;--tok-str:#92d8ff;--tok-num:#ffca28;
+  --tok-com:#98b4cc;--tok-br:#81bbff;--tok-atom:#ffca28;--tok-tag:#ffda69;
  }
  html[data-theme="light"]{
-  --bg:#fff9ee;--bg-elev:#fff3df;--border:#d7cbb9;--fg:#13232c;--muted:#486162;
-  --btn:#ffffff;--btn-hover:#ffe6be;--ok:#1c7574;--warn:#aa5600;
+  --bg:#faf8f2;--bg-elev:#f3efe4;--border:#c9d2db;--fg:#102a43;--muted:#405971;
+  --btn:#ffffff;--btn-hover:#ffe8a0;--ok:#1c7574;--warn:#aa5600;
   --err-bg:#ffebe9;--err-border:#cf222e;--err-fg:#82071e;
   --ed-bg:#fffefa;--ed-linenum:#657776;
-  --ed-cursor:#a94d00;--pdf-bg:#1c5857;
-  --tok-cmd:#a04400;--tok-kw:#b43014;--tok-str:#1c5857;--tok-num:#865100;
-  --tok-com:#59716e;--tok-br:#126865;--tok-atom:#985200;--tok-tag:#a04400;
+  --ed-cursor:#715100;--pdf-bg:#285578;
+  --tok-cmd:#805600;--tok-kw:#284e89;--tok-str:#285578;--tok-num:#865100;
+  --tok-com:#51677d;--tok-br:#125387;--tok-atom:#985200;--tok-tag:#805600;
  }
  *{box-sizing:border-box}
  html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;font-size:12.5px;color:var(--fg);background:var(--bg)}
@@ -121,8 +121,8 @@ PAGE = r"""<!doctype html>
   <span id="brand" title="Galley">
    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <rect x="2" y="3" width="9" height="18" rx="2" fill="var(--accent)"/>
-    <rect x="13" y="3" width="9" height="18" rx="2" stroke="var(--accent)" stroke-width="2" fill="rgba(255,77,0,0.16)"/>
-    <path d="M5 8h3M5 11.5h3M5 15h2" stroke="#13232c" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="13" y="3" width="9" height="18" rx="2" stroke="var(--accent)" stroke-width="2" fill="rgba(255,202,40,0.16)"/>
+    <path d="M5 8h3M5 11.5h3M5 15h2" stroke="#102a43" stroke-width="1.6" stroke-linecap="round"/>
    </svg>Galley
   </span>
   <button id="toggle" title="Show/hide editor">Editor</button>

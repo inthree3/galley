@@ -6,34 +6,34 @@
 
 </div>
 
-> 파이썬 외부 패키지 없이 실행되는 로컬 분할 화면 LaTeX 편집기. `tectonic` 실시간 PDF 미리보기와 단어 단위 **사용자(`user`) vs. 에이전트(`agent`)** 작성자 기록을 제공합니다.
+**Galley**는 로컬에서 실행하는 LaTeX 편집기입니다. 왼쪽에서 원고를 쓰고 오른쪽에서 실시간 PDF를 보며 교정하세요. 수정 내역은 단어 단위로 확인할 수 있습니다.
 
-> [!TIP]
->
-> AI 코딩 에이전트(Claude Code, Codex 등)와 나란히 논문을 쓰기 위해 만들었습니다.
->
-> | [<img alt="GitHub Follow" src="https://img.shields.io/github/followers/inthree3?style=flat-square&logo=github&labelColor=black&color=24292f" width="156px" />](https://github.com/inthree3) | [@inthree3](https://github.com/inthree3)를 팔로우하고 다른 연구·개발 도구도 만나보세요. |
-> | :----- | :----- |
-> | [<img alt="Star Repo" src="https://img.shields.io/badge/star-Galley-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=black" width="156px" />](https://github.com/inthree3/galley) | 논문 작성에 도움이 됐다면 Star로 응원해 주세요. |
-> | [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-1C5857?style=flat-square&logo=github&logoColor=white&labelColor=black" width="156px" />](https://github.com/inthree3/galley/issues) | 버그 제보나 아이디어는 GitHub Issues에 남겨주세요. |
+Claude Code나 Codex와 함께 논문을 쓸 때는 Galley를 열어 두세요. 에이전트가 파일을 수정하면 PDF도 자동으로 갱신됩니다.
+
+| [<img alt="GitHub Follow" src="https://img.shields.io/github/followers/inthree3?style=flat-square&logo=github&labelColor=102A43&color=FFCA28" width="156px" />](https://github.com/inthree3) | **@inthree3**를 팔로우하고 다른 연구·개발 도구도 만나보세요. |
+| :----- | :----- |
+| [<img alt="Star Repo" src="https://img.shields.io/badge/star-Galley-FFCA28?style=flat-square&logo=github&logoColor=white&labelColor=102A43" width="156px" />](https://github.com/inthree3/galley) | 논문 작성에 도움이 됐다면 Star로 응원해 주세요. |
+| [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-FFCA28?style=flat-square&logo=github&logoColor=white&labelColor=102A43" width="156px" />](https://github.com/inthree3/galley/issues) | 버그 제보나 아이디어는 GitHub Issues에 남겨주세요. |
 
 <div align="center">
 
-[![Python](https://img.shields.io/badge/python-3.8%2B-FF4D00?labelColor=black&logo=python&logoColor=white&style=flat-square)](#사전-요구-사항)
-[![Dependencies](https://img.shields.io/badge/dependencies-zero-FF4D00?labelColor=black&style=flat-square)](#주요-기능)
-[![Engine](https://img.shields.io/badge/engine-tectonic-FF4D00?labelColor=black&style=flat-square)](https://tectonic-typesetting.github.io/)
-[![GitHub Stars](https://img.shields.io/github/stars/inthree3/galley?color=FF4D00&labelColor=black&style=flat-square)](https://github.com/inthree3/galley/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/inthree3/galley?color=FF4D00&labelColor=black&style=flat-square)](https://github.com/inthree3/galley/network/members)
-[![GitHub Issues](https://img.shields.io/github/issues/inthree3/galley?color=FF4D00&labelColor=black&style=flat-square)](https://github.com/inthree3/galley/issues)
-[![License](https://img.shields.io/badge/license-MIT-white?labelColor=black&style=flat-square)](#라이선스)
+[![Python](https://img.shields.io/badge/python-3.8%2B-FFCA28?labelColor=102A43&logo=python&logoColor=white&style=flat-square)](#사전-요구-사항)
+[![Dependencies](https://img.shields.io/badge/python%20packages-0-FFCA28?labelColor=102A43&style=flat-square)](#주요-기능)
+[![Engine](https://img.shields.io/badge/engine-tectonic-FFCA28?labelColor=102A43&style=flat-square)](https://tectonic-typesetting.github.io/)
+[![GitHub Stars](https://img.shields.io/github/stars/inthree3/galley?color=FFCA28&labelColor=102A43&style=flat-square)](https://github.com/inthree3/galley/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/inthree3/galley?color=FFCA28&labelColor=102A43&style=flat-square)](https://github.com/inthree3/galley/network/members)
+[![GitHub Issues](https://img.shields.io/github/issues/inthree3/galley?color=FFCA28&labelColor=102A43&style=flat-square)](https://github.com/inthree3/galley/issues)
+[![License](https://img.shields.io/badge/license-MIT-FFCA28?labelColor=102A43&style=flat-square)](#라이선스)
 
-[🇺🇸 English](README.md) | [🇰🇷 한국어](README.ko.md)
+[![English](https://img.shields.io/badge/English-FFCA28?style=flat-square)](README.md) [![한국어](https://img.shields.io/badge/한국어-FFCA28?style=flat-square)](README.ko.md)
 
 </div>
 
 <!-- </CENTERED SECTION FOR GITHUB DISPLAY> -->
 
-[예제 논문 원문](examples/berkeley/main.tex)을 읽거나 저장소 루트에서 다음 명령으로 열어 보세요.
+[![예제 논문 원문](https://img.shields.io/badge/예제%20논문%20원문-FFCA28?style=flat-square)](examples/berkeley/main.tex) [![사전 요구 사항](https://img.shields.io/badge/사전%20요구%20사항-FFCA28?style=flat-square)](#사전-요구-사항)
+
+Python과 Tectonic을 설치한 뒤 저장소 루트에서 예제 논문을 열어 보세요.
 
 ```bash
 python3 preview.py --dir examples/berkeley
@@ -55,11 +55,11 @@ python3 preview.py --dir examples/berkeley
 
 </div>
 
-> **아무 LaTeX 프로젝트 폴더에서 `python3 /path/to/galley/preview.py`만 실행하면 별도 설치 없이 `http://127.0.0.1:23630`에서 바로 편집기가 열립니다.**
+> 내 논문을 열려면 `main.tex`가 있는 폴더에서 `python3 /path/to/galley/preview.py`를 실행하세요. 별도로 설치할 Python 패키지는 없습니다.
 
 ## 개요
 
-**Galley**는 원고를 로컬 디스크에 그대로 둔 채 브라우저 분할 화면에서 실시간으로 편집·컴파일하고, 사람이 쓴 문장과 에이전트가 수정한 문장을 단어 단위로 기록합니다.
+Galley는 원고를 로컬에 저장하고 **어디에서 수정했는지**에 따라 변경 내역을 구분합니다. 다른 편집기에서 직접 수정한 내용도 `agent`로 기록됩니다.
 
 | 라벨 | 출처 | 기록 시점 | 저장 위치 |
 |------|------|-----------|-----------|
@@ -69,7 +69,7 @@ python3 preview.py --dir examples/berkeley
 
 ### 왜 "user vs. agent" 기록이 필요한가요?
 
-코딩 에이전트가 레포지토리의 `.tex`·`.bib` 파일을 직접 고치기 시작하면 `git diff`만으로는 어떤 문장을 내가 썼는지 금방 흐려집니다. `provenance.py`는 **토큰 단위 diff**(`difflib.SequenceMatcher(autojunk=False)`)로 바뀌지 않은 단어의 원래 작성자를 보존해 *"어느 줄을 내가 직접 썼는지"*를 언제든 확인할 수 있게 합니다.
+Galley에서 한 문단을 쓴 뒤 에이전트가 파일에서 한 구절만 고쳤다고 가정해 보세요. `provenance.py`는 수정 전후를 토큰 단위로 비교해 새로 들어온 단어에만 `agent`를 붙입니다. 그대로 남은 단어는 `user`로 유지됩니다.
 
 ## 목차
 
@@ -215,7 +215,7 @@ python3 provenance.py --dir ./paper sync
 
 <p align="center">
   <a href="https://github.com/inthree3/galley">
-    <img src=".github/assets/footer.png" width="540" alt="Galley illustration">
+    <img src=".github/assets/footer.png" width="540" alt="금색 교정 표시가 있는 논문 교정쇄를 바라보는 검은 고양이">
   </a>
 </p>
 
