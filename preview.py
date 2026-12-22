@@ -32,29 +32,28 @@ state = {"version": 0, "status": "compiling", "log": ""}
 lock = threading.Lock()
 
 PAGE = r"""<!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <title>Galley</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
 <style>
  :root{
-  --bg:#102a43;--bg-elev:#163855;--border:#385976;--fg:#faf8f2;--muted:#b3c9dd;
-  --accent:#ffca28;--accent-hover:#ffda69;--btn:#214565;--btn-hover:#285578;
-  --err-bg:#321318;--err-border:#8e2a34;--err-fg:#ffb4b4;--ok:#65d5b0;--warn:#ffca28;
-  --ed-bg:var(--bg);--ed-fg:var(--fg);--ed-gutter:var(--bg);--ed-linenum:#8daac3;
-  --ed-cursor:var(--accent);--ed-sel:rgba(255,202,40,.25);--pdf-bg:#183d5e;
-  --tok-cmd:#ffce46;--tok-kw:#ffe092;--tok-str:#92d8ff;--tok-num:#ffca28;
-  --tok-com:#98b4cc;--tok-br:#81bbff;--tok-atom:#ffca28;--tok-tag:#ffda69;
+  --bg:#181818;--bg-elev:#222;--border:#454545;--fg:#fafafa;--muted:#bcbcbc;
+  --accent:#ff4d00;--accent-hover:#ff702e;--btn:#292929;--btn-hover:#453026;
+  --err-bg:#321318;--err-border:#8e2a34;--err-fg:#ffb4b4;--ok:#65d5b0;--warn:#ffc15c;
+  --ed-bg:var(--bg);--ed-fg:var(--fg);--ed-gutter:var(--bg);--ed-linenum:#999;
+  --ed-cursor:var(--accent);--ed-sel:rgba(255,77,0,.22);--pdf-bg:#272727;
+  --tok-cmd:#ff8552;--tok-kw:#ffbd9e;--tok-str:#98d9cf;--tok-num:#ffbc75;
+  --tok-com:#aaa;--tok-br:#e2b7aa;--tok-atom:#ffbc75;--tok-tag:#ff8552;
  }
  html[data-theme="light"]{
-  --bg:#faf8f2;--bg-elev:#f3efe4;--border:#c9d2db;--fg:#102a43;--muted:#405971;
-  --btn:#ffffff;--btn-hover:#ffe8a0;--ok:#1c7574;--warn:#aa5600;
+  --bg:#fff;--bg-elev:#fafafa;--border:#d6d6d6;--fg:#151515;--muted:#555;
+  --btn:#fff;--btn-hover:#ffede5;--ok:#16755d;--warn:#aa5600;
   --err-bg:#ffebe9;--err-border:#cf222e;--err-fg:#82071e;
-  --ed-bg:#fffefa;--ed-linenum:#657776;
-  --ed-cursor:#715100;--pdf-bg:#285578;
-  --tok-cmd:#805600;--tok-kw:#284e89;--tok-str:#285578;--tok-num:#865100;
-  --tok-com:#51677d;--tok-br:#125387;--tok-atom:#985200;--tok-tag:#805600;
+  --ed-linenum:#717171;--pdf-bg:#efefef;
+  --tok-cmd:#bc3700;--tok-kw:#911e08;--tok-str:#12675e;--tok-num:#885100;
+  --tok-com:#666;--tok-br:#804531;--tok-atom:#885100;--tok-tag:#bc3700;
  }
  *{box-sizing:border-box}
  html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;font-size:12.5px;color:var(--fg);background:var(--bg)}
@@ -75,7 +74,7 @@ PAGE = r"""<!doctype html>
  button,select{background:var(--btn);color:var(--fg);border:1px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:500;cursor:pointer;line-height:1.25;transition:background .12s,border-color .12s}
  button:hover,select:hover{background:var(--btn-hover)}
  button:disabled{opacity:.55;cursor:default}
- button.primary{background:var(--accent);border-color:var(--accent);color:#080e10;font-weight:600}
+ button.primary{background:var(--accent);border-color:var(--accent);color:#111;font-weight:600}
  button.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
  button.icon{padding:4px 8px;min-width:26px}
  select{font-family:"SF Mono",Menlo,Monaco,Consolas,monospace;font-size:11.5px;padding-right:22px}
@@ -121,8 +120,8 @@ PAGE = r"""<!doctype html>
   <span id="brand" title="Galley">
    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <rect x="2" y="3" width="9" height="18" rx="2" fill="var(--accent)"/>
-    <rect x="13" y="3" width="9" height="18" rx="2" stroke="var(--accent)" stroke-width="2" fill="rgba(255,202,40,0.16)"/>
-    <path d="M5 8h3M5 11.5h3M5 15h2" stroke="#102a43" stroke-width="1.6" stroke-linecap="round"/>
+    <rect x="13" y="3" width="9" height="18" rx="2" stroke="var(--accent)" stroke-width="2" fill="rgba(255,77,0,0.16)"/>
+    <path d="M5 8h3M5 11.5h3M5 15h2" stroke="#111" stroke-width="1.6" stroke-linecap="round"/>
    </svg>Galley
   </span>
   <button id="toggle" title="Show/hide editor">Editor</button>
@@ -135,7 +134,7 @@ PAGE = r"""<!doctype html>
   <span id="pct"></span>
   <button id="in" class="icon" title="Zoom in">+</button>
   <button id="fit" title="Fit width">Fit</button>
-  <button id="theme" title="Toggle dark/light theme">Light</button>
+  <button id="theme" title="Toggle dark/light theme">Dark</button>
   <button id="pdf" class="primary" title="Compile latest edits and download PDF">Download PDF</button>
  </div>
 </div>
@@ -162,7 +161,7 @@ function applyTheme(t){
   $('theme').textContent=t==='dark'?'Light':'Dark';
   store.set('theme',t);
 }
-applyTheme(store.get('theme','dark'));
+applyTheme(store.get('theme','light'));
 $('theme').onclick=()=>applyTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark');
 
 // ── Editor ─────────────────────────────

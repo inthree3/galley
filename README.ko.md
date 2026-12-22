@@ -2,36 +2,36 @@
 
 <div align="center">
 
-[![Galley](./.github/assets/hero.png)](https://github.com/inthree3/galley)
+[![Galley — 이 문장, 누가 썼지? 실시간 LaTeX 편집과 단어별 수정 기록](./.github/assets/hero.png)](https://github.com/inthree3/galley)
 
 </div>
 
-**Galley**는 로컬에서 실행하는 LaTeX 편집기입니다. 왼쪽에서 원고를 쓰고 오른쪽에서 실시간 PDF를 보며 교정하세요. 수정 내역은 단어 단위로 확인할 수 있습니다.
+**이 문장, 내가 썼나?** 에이전트가 다듬은 문단에서 내가 쓴 단어가 얼마나 남았는지 확인해 보세요.
 
-Claude Code나 Codex와 함께 논문을 쓸 때는 Galley를 열어 두세요. 에이전트가 파일을 수정하면 PDF도 자동으로 갱신됩니다.
+**Galley**는 로컬에서 실행하는 LaTeX 편집기입니다. 왼쪽에서 원고를 쓰고 오른쪽에서 PDF를 확인하세요. 브라우저에서 저장한 내용과 외부에서 수정한 내용을 단어 단위로 구분해 기록합니다.
 
-| [<img alt="GitHub Follow" src="https://img.shields.io/github/followers/inthree3?style=flat-square&logo=github&labelColor=102A43&color=FFCA28" width="156px" />](https://github.com/inthree3) | **@inthree3**를 팔로우하고 다른 연구·개발 도구도 만나보세요. |
+| [<img alt="GitHub Follow" src="https://img.shields.io/github/followers/inthree3?style=flat-square&logo=github&labelColor=111111&color=FF4D00" width="156px" />](https://github.com/inthree3) | **@inthree3**를 팔로우하고 다른 연구·개발 도구도 만나보세요. |
 | :----- | :----- |
-| [<img alt="Star Repo" src="https://img.shields.io/badge/star-Galley-FFCA28?style=flat-square&logo=github&logoColor=white&labelColor=102A43" width="156px" />](https://github.com/inthree3/galley) | 논문 작성에 도움이 됐다면 Star로 응원해 주세요. |
-| [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-FFCA28?style=flat-square&logo=github&logoColor=white&labelColor=102A43" width="156px" />](https://github.com/inthree3/galley/issues) | 버그 제보나 아이디어는 GitHub Issues에 남겨주세요. |
+| [<img alt="Star Repo" src="https://img.shields.io/badge/star-Galley-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=111111" width="156px" />](https://github.com/inthree3/galley) | 논문 작성에 도움이 됐다면 Star로 응원해 주세요. |
+| [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=111111" width="156px" />](https://github.com/inthree3/galley/issues) | 버그 제보나 아이디어는 GitHub Issues에 남겨주세요. |
 
 <div align="center">
 
-[![Python](https://img.shields.io/badge/python-3.8%2B-FFCA28?labelColor=102A43&logo=python&logoColor=white&style=flat-square)](#사전-요구-사항)
-[![Dependencies](https://img.shields.io/badge/python%20packages-0-FFCA28?labelColor=102A43&style=flat-square)](#주요-기능)
-[![Engine](https://img.shields.io/badge/engine-tectonic-FFCA28?labelColor=102A43&style=flat-square)](https://tectonic-typesetting.github.io/)
-[![GitHub Stars](https://img.shields.io/github/stars/inthree3/galley?color=FFCA28&labelColor=102A43&style=flat-square)](https://github.com/inthree3/galley/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/inthree3/galley?color=FFCA28&labelColor=102A43&style=flat-square)](https://github.com/inthree3/galley/network/members)
-[![GitHub Issues](https://img.shields.io/github/issues/inthree3/galley?color=FFCA28&labelColor=102A43&style=flat-square)](https://github.com/inthree3/galley/issues)
-[![License](https://img.shields.io/badge/license-MIT-FFCA28?labelColor=102A43&style=flat-square)](#라이선스)
+[![Python](https://img.shields.io/badge/python-3.8%2B-FF4D00?labelColor=111111&logo=python&logoColor=white&style=flat-square)](#사전-요구-사항)
+[![Dependencies](https://img.shields.io/badge/python%20packages-0-FF4D00?labelColor=111111&style=flat-square)](#주요-기능)
+[![Engine](https://img.shields.io/badge/engine-tectonic-FF4D00?labelColor=111111&style=flat-square)](https://tectonic-typesetting.github.io/)
+[![GitHub Stars](https://img.shields.io/github/stars/inthree3/galley?color=FF4D00&labelColor=111111&style=flat-square)](https://github.com/inthree3/galley/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/inthree3/galley?color=FF4D00&labelColor=111111&style=flat-square)](https://github.com/inthree3/galley/network/members)
+[![GitHub Issues](https://img.shields.io/github/issues/inthree3/galley?color=FF4D00&labelColor=111111&style=flat-square)](https://github.com/inthree3/galley/issues)
+[![License](https://img.shields.io/badge/license-MIT-FF4D00?labelColor=111111&style=flat-square)](#라이선스)
 
-[![English](https://img.shields.io/badge/English-FFCA28?style=flat-square)](README.md) [![한국어](https://img.shields.io/badge/한국어-FFCA28?style=flat-square)](README.ko.md)
+[![English](https://img.shields.io/badge/English-FF4D00?style=flat-square)](README.md) [![한국어](https://img.shields.io/badge/한국어-FF4D00?style=flat-square)](README.ko.md)
 
 </div>
 
 <!-- </CENTERED SECTION FOR GITHUB DISPLAY> -->
 
-[![예제 논문 원문](https://img.shields.io/badge/예제%20논문%20원문-FFCA28?style=flat-square)](examples/berkeley/main.tex) [![사전 요구 사항](https://img.shields.io/badge/사전%20요구%20사항-FFCA28?style=flat-square)](#사전-요구-사항)
+[![예제 논문 원문](https://img.shields.io/badge/예제%20논문%20원문-FF4D00?style=flat-square)](examples/berkeley/main.tex) [![사전 요구 사항](https://img.shields.io/badge/사전%20요구%20사항-FF4D00?style=flat-square)](#사전-요구-사항)
 
 Python과 Tectonic을 설치한 뒤 저장소 루트에서 예제 논문을 열어 보세요.
 
@@ -39,9 +39,9 @@ Python과 Tectonic을 설치한 뒤 저장소 루트에서 예제 논문을 열�
 python3 preview.py --dir examples/berkeley
 ```
 
-| 편집기 & 실시간 PDF 미리보기 (다크) | 편집기 & 실시간 PDF 미리보기 (라이트) |
+| 편집기 & 실시간 PDF 미리보기 (라이트) | 편집기 & 실시간 PDF 미리보기 (다크) |
 |:---:|:---:|
-| ![다크 모드 편집기 및 실시간 PDF 미리보기](.github/assets/preview-overview.png) | ![라이트 모드 편집기 및 실시간 PDF 미리보기](.github/assets/preview-light.png) |
+| ![라이트 모드 편집기 및 실시간 PDF 미리보기](.github/assets/preview-light.png) | ![다크 모드 편집기 및 실시간 PDF 미리보기](.github/assets/preview-overview.png) |
 
 | 페이지 제한 경고 (`--max-pages`) | 컴파일 오류 드로어 (이전 PDF 유지) |
 |:---:|:---:|
@@ -92,7 +92,7 @@ Galley에서 한 문단을 쓴 뒤 에이전트가 파일에서 한 구절만 �
 ## 주요 기능
 
 - **분할 화면 실시간 편집기** — 왼쪽 CodeMirror 5 LaTeX(`stex`) 편집기, 오른쪽 pdf.js 렌더링 뷰어, 드래그 가능한 분할선 지원.
-- **다크 & 라이트 테마** — 기본 다크 테마에 더해 버튼 한 번으로 라이트 모드 전환 가능.
+- **다크 & 라이트 테마** — 처음에는 라이트 모드로 열립니다. 버튼 한 번으로 다크 모드로 전환할 수 있고, 다음에도 선택한 테마로 열립니다.
 - **자동 폭 맞춤 & 확대/축소** — 처음 열 때 미리보기 폭에 맞춰 PDF를 자동 조정하며, `−`, `+`, `Fit` 설정은 `localStorage`에 저장됩니다.
 - **자동 저장 & 즉시 `tectonic` 재컴파일** — 입력 후 0.8초 뒤(또는 `Cmd-S` / `Ctrl-S`) 자동 저장되며 `tectonic --keep-logs`로 PDF를 갱신합니다.
 - **외부 변경 감지 & 충돌 방지** — 에이전트가 수정한 파일은 자동 반영되며, 동시 수정 시 HTTP `409`를 반환해 덮어쓰기/불러오기를 묻습니다.
@@ -215,7 +215,7 @@ python3 provenance.py --dir ./paper sync
 
 <p align="center">
   <a href="https://github.com/inthree3/galley">
-    <img src=".github/assets/footer.png" width="540" alt="금색 교정 표시가 있는 논문 교정쇄를 바라보는 검은 고양이">
+    <img src=".github/assets/footer.png" width="540" alt="이제 교정할 차례! 교정쇄 너머로 눈을 내민 치즈 고양이">
   </a>
 </p>
 

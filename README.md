@@ -2,36 +2,36 @@
 
 <div align="center">
 
-[![Galley](./.github/assets/hero.png)](https://github.com/inthree3/galley)
+[![Galley — Who wrote this? Live LaTeX editor with word-by-word edit tracking](./.github/assets/hero.png)](https://github.com/inthree3/galley)
 
 </div>
 
-**Galley** is a local LaTeX editor. Write on the left, proofread the live PDF on the right, and trace edits word by word.
+**Did I write that sentence?** When an agent revises a paragraph, see which of your words made it into the final draft.
 
-Working with Claude Code or Codex? Keep Galley open while your agent edits the files. The PDF updates as you work.
+**Galley** is a local LaTeX editor. Write on the left and proofread the live PDF on the right. Galley tracks edits word by word, distinguishing browser saves from changes made on disk.
 
-| [<img alt="GitHub Follow" src="https://img.shields.io/github/followers/inthree3?style=flat-square&logo=github&labelColor=102A43&color=FFCA28" width="156px" />](https://github.com/inthree3) | Follow **@inthree3** on GitHub for more research & developer tools. |
+| [<img alt="GitHub Follow" src="https://img.shields.io/github/followers/inthree3?style=flat-square&logo=github&labelColor=111111&color=FF4D00" width="156px" />](https://github.com/inthree3) | Follow **@inthree3** on GitHub for more research & developer tools. |
 | :----- | :----- |
-| [<img alt="Star Repo" src="https://img.shields.io/badge/star-Galley-FFCA28?style=flat-square&logo=github&logoColor=white&labelColor=102A43" width="156px" />](https://github.com/inthree3/galley) | If this saves you time while drafting papers, consider starring the repository. |
-| [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-FFCA28?style=flat-square&logo=github&logoColor=white&labelColor=102A43" width="156px" />](https://github.com/inthree3/galley/issues) | Share ideas, edge cases, or bug reports on GitHub Issues. |
+| [<img alt="Star Repo" src="https://img.shields.io/badge/star-Galley-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=111111" width="156px" />](https://github.com/inthree3/galley) | If this saves you time while drafting papers, consider starring the repository. |
+| [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=111111" width="156px" />](https://github.com/inthree3/galley/issues) | Share ideas, edge cases, or bug reports on GitHub Issues. |
 
 <div align="center">
 
-[![Python](https://img.shields.io/badge/python-3.8%2B-FFCA28?labelColor=102A43&logo=python&logoColor=white&style=flat-square)](#prerequisites)
-[![Dependencies](https://img.shields.io/badge/python%20packages-0-FFCA28?labelColor=102A43&style=flat-square)](#features)
-[![Engine](https://img.shields.io/badge/engine-tectonic-FFCA28?labelColor=102A43&style=flat-square)](https://tectonic-typesetting.github.io/)
-[![GitHub Stars](https://img.shields.io/github/stars/inthree3/galley?color=FFCA28&labelColor=102A43&style=flat-square)](https://github.com/inthree3/galley/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/inthree3/galley?color=FFCA28&labelColor=102A43&style=flat-square)](https://github.com/inthree3/galley/network/members)
-[![GitHub Issues](https://img.shields.io/github/issues/inthree3/galley?color=FFCA28&labelColor=102A43&style=flat-square)](https://github.com/inthree3/galley/issues)
-[![License](https://img.shields.io/badge/license-MIT-FFCA28?labelColor=102A43&style=flat-square)](#license)
+[![Python](https://img.shields.io/badge/python-3.8%2B-FF4D00?labelColor=111111&logo=python&logoColor=white&style=flat-square)](#prerequisites)
+[![Dependencies](https://img.shields.io/badge/python%20packages-0-FF4D00?labelColor=111111&style=flat-square)](#features)
+[![Engine](https://img.shields.io/badge/engine-tectonic-FF4D00?labelColor=111111&style=flat-square)](https://tectonic-typesetting.github.io/)
+[![GitHub Stars](https://img.shields.io/github/stars/inthree3/galley?color=FF4D00&labelColor=111111&style=flat-square)](https://github.com/inthree3/galley/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/inthree3/galley?color=FF4D00&labelColor=111111&style=flat-square)](https://github.com/inthree3/galley/network/members)
+[![GitHub Issues](https://img.shields.io/github/issues/inthree3/galley?color=FF4D00&labelColor=111111&style=flat-square)](https://github.com/inthree3/galley/issues)
+[![License](https://img.shields.io/badge/license-MIT-FF4D00?labelColor=111111&style=flat-square)](#license)
 
-[![English](https://img.shields.io/badge/English-FFCA28?style=flat-square)](README.md) [![한국어](https://img.shields.io/badge/한국어-FFCA28?style=flat-square)](README.ko.md)
+[![English](https://img.shields.io/badge/English-FF4D00?style=flat-square)](README.md) [![한국어](https://img.shields.io/badge/한국어-FF4D00?style=flat-square)](README.ko.md)
 
 </div>
 
 <!-- </CENTERED SECTION FOR GITHUB DISPLAY> -->
 
-[![Sample paper](https://img.shields.io/badge/Sample%20paper-FFCA28?style=flat-square)](examples/berkeley/main.tex) [![Prerequisites](https://img.shields.io/badge/Prerequisites-FFCA28?style=flat-square)](#prerequisites)
+[![Sample paper](https://img.shields.io/badge/Sample%20paper-FF4D00?style=flat-square)](examples/berkeley/main.tex) [![Prerequisites](https://img.shields.io/badge/Prerequisites-FF4D00?style=flat-square)](#prerequisites)
 
 With Python and Tectonic installed, open the sample paper from the repository root.
 
@@ -39,9 +39,9 @@ With Python and Tectonic installed, open the sample paper from the repository ro
 python3 preview.py --dir examples/berkeley
 ```
 
-| Editor & Live PDF Preview (Dark) | Editor & Live PDF Preview (Light) |
+| Editor & Live PDF Preview (Light) | Editor & Live PDF Preview (Dark) |
 |:---:|:---:|
-| ![Editor and Live PDF Preview in Dark Mode](.github/assets/preview-overview.png) | ![Editor and Live PDF Preview in Light Mode](.github/assets/preview-light.png) |
+| ![Editor and Live PDF Preview in Light Mode](.github/assets/preview-light.png) | ![Editor and Live PDF Preview in Dark Mode](.github/assets/preview-overview.png) |
 
 | Page-Limit Warning (`--max-pages`) | Compile Error Drawer (Previous PDF Preserved) |
 |:---:|:---:|
@@ -92,11 +92,11 @@ Suppose you write a paragraph in Galley and an agent revises one phrase on disk.
 ## Features
 
 - **Split-pane live editor** — CodeMirror 5 with LaTeX (`stex`) syntax highlighting on the left, pdf.js canvas rendering on the right, and a draggable divider.
-- **Dark & light themes** — Deep navy dark theme by default with a one-click toggle to light mode.
+- **Dark & light themes** — Start in light mode or switch to charcoal with one click. Galley remembers your choice.
 - **Auto-fit-width & zoom controls** — Automatically scales the PDF to fit the preview pane on first load, with `−`, `+`, and `Fit` controls persisted in `localStorage`.
 - **Auto-save & instant `tectonic` recompile** — Saves 800 ms after typing (or `Cmd-S` / `Ctrl-S`), runs `tectonic --keep-logs`, and hot-refreshes the PDF.
 - **External change detection & conflict guard** — Picks up agent edits automatically; concurrent writes return HTTP `409` and prompt you to overwrite or reload instead of silently dropping work.
-- **Compile error drawer** — Shows the tail of the `tectonic` error log in a collapsible crimson drawer while keeping the last successful PDF visible underneath.
+- **Compile error drawer** — Shows the tail of the `tectonic` error log in a collapsible error panel while keeping the last successful PDF visible underneath.
 - **Optional page-limit warning** — Pass `--max-pages N` to highlight the top bar whenever the compiled PDF exceeds `N` pages (handy for conference submissions).
 - **One-click PDF download** — Flushes unsaved edits, waits for compilation to finish, and downloads `<stem>-YYYYMMDD-HHMM.pdf`.
 - **Word-level authorship provenance** — Tracks `.tex` and `.bib` files per token in `<project>/.provenance/` with a companion CLI (`stats`, `show`, `sync`).
@@ -215,7 +215,7 @@ Keep changes focused and preserve the zero-dependency Python standard library de
 
 <p align="center">
   <a href="https://github.com/inthree3/galley">
-    <img src=".github/assets/footer.png" width="540" alt="A black cat watching a pen mark up a galley proof in gold ink">
+    <img src=".github/assets/footer.png" width="540" alt="Now proofread it. An orange cat peers over a marked-up paper.">
   </a>
 </p>
 
