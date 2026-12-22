@@ -1,24 +1,9 @@
-<!-- <CENTERED SECTION FOR GITHUB DISPLAY> -->
-
 <div align="center">
 
-[![Galley — 이 문장, 누가 썼지? 실시간 LaTeX 편집과 단어별 수정 기록](./.github/assets/hero.png)](https://github.com/inthree3/galley)
-
-</div>
-
-**이 문장, 내가 썼나?** 에이전트가 다듬은 문단에서 내가 쓴 단어가 얼마나 남았는지 확인해 보세요.
-
-**Galley**는 로컬에서 실행하는 LaTeX 편집기입니다. 왼쪽에서 원고를 쓰고 오른쪽에서 PDF를 확인하세요. 브라우저에서 저장한 내용과 외부에서 수정한 내용을 단어 단위로 구분해 기록합니다.
-
-| [<img alt="GitHub Follow" src="https://img.shields.io/github/followers/inthree3?style=flat-square&logo=github&labelColor=111111&color=FF4D00" width="156px" />](https://github.com/inthree3) | **@inthree3**를 팔로우하고 다른 연구·개발 도구도 만나보세요. |
-| :----- | :----- |
-| [<img alt="Star Repo" src="https://img.shields.io/badge/star-Galley-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=111111" width="156px" />](https://github.com/inthree3/galley) | 논문 작성에 도움이 됐다면 Star로 응원해 주세요. |
-| [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=111111" width="156px" />](https://github.com/inthree3/galley/issues) | 버그 제보나 아이디어는 GitHub Issues에 남겨주세요. |
-
-<div align="center">
+[![Galley — 이 문장, 누가 썼지? 실시간 LaTeX 편집과 단어별 수정 기록](./.github/assets/red-orange/hero.png)](https://github.com/inthree3/galley)
 
 [![Python](https://img.shields.io/badge/python-3.8%2B-FF4D00?labelColor=111111&logo=python&logoColor=white&style=flat-square)](#사전-요구-사항)
-[![Dependencies](https://img.shields.io/badge/python%20packages-0-FF4D00?labelColor=111111&style=flat-square)](#주요-기능)
+[![Dependencies](https://img.shields.io/badge/Python%20dependencies-zero-FF4D00?labelColor=111111&style=flat-square)](#주요-기능)
 [![Engine](https://img.shields.io/badge/engine-tectonic-FF4D00?labelColor=111111&style=flat-square)](https://tectonic-typesetting.github.io/)
 [![GitHub Stars](https://img.shields.io/github/stars/inthree3/galley?color=FF4D00&labelColor=111111&style=flat-square)](https://github.com/inthree3/galley/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/inthree3/galley?color=FF4D00&labelColor=111111&style=flat-square)](https://github.com/inthree3/galley/network/members)
@@ -29,33 +14,51 @@
 
 </div>
 
-<!-- </CENTERED SECTION FOR GITHUB DISPLAY> -->
+**Galley**는 LaTeX 원고와 실시간 PDF를 나란히 보여 주는 로컬 편집기입니다. 브라우저에서 쓴 단어와 외부에서 수정한 단어를 구분해 기록합니다.
 
-[![예제 논문 원문](https://img.shields.io/badge/예제%20논문%20원문-FF4D00?style=flat-square)](examples/berkeley/main.tex) [![사전 요구 사항](https://img.shields.io/badge/사전%20요구%20사항-FF4D00?style=flat-square)](#사전-요구-사항)
+**외부 Python 패키지 0개.** Python 3.8 이상과 PDF 컴파일에 필요한 Tectonic만 준비하세요. `pip install`이나 가상환경 설정은 필요 없습니다.
 
-Python과 Tectonic을 설치한 뒤 저장소 루트에서 예제 논문을 열어 보세요.
+## 빠른 시작
+
+macOS에서 Homebrew를 사용한다면 아래 명령으로 필요한 도구를 설치하세요. 이미 설치되어 있다면 건너뛰세요. 다른 운영체제는 [설치 안내](#설치)를 참고하세요.
 
 ```bash
+brew install python tectonic
+```
+
+저장소를 복제하고 예제 논문을 여세요.
+
+```bash
+git clone https://github.com/inthree3/galley.git
+cd galley
 python3 preview.py --dir examples/berkeley
 ```
 
+브라우저에서 [로컬 편집기](http://127.0.0.1:23630)가 열립니다. 왼쪽에서 문장을 고치면 오른쪽 PDF가 갱신됩니다. 처음에는 Tectonic이 필요한 파일을 내려받느라 시간이 걸릴 수 있습니다.
+
+**내 논문을 열려면** 터미널에서 `Ctrl+C`로 예제를 종료한 뒤 `galley` 폴더에서 아래 경로를 내 `main.tex`가 있는 폴더로 바꿔 실행하세요.
+
+```bash
+python3 preview.py --dir ~/papers/my-paper
+```
+
+[![예제 논문 원문](https://img.shields.io/badge/예제%20논문%20원문-FF4D00?style=flat-square)](examples/berkeley/main.tex) [![사전 요구 사항](https://img.shields.io/badge/사전%20요구%20사항-FF4D00?style=flat-square)](#사전-요구-사항)
+
 | 편집기 & 실시간 PDF 미리보기 (라이트) | 편집기 & 실시간 PDF 미리보기 (다크) |
 |:---:|:---:|
-| ![라이트 모드 편집기 및 실시간 PDF 미리보기](.github/assets/preview-light.png) | ![다크 모드 편집기 및 실시간 PDF 미리보기](.github/assets/preview-overview.png) |
+| ![라이트 모드 편집기 및 실시간 PDF 미리보기](.github/assets/red-orange/preview-light.png) | ![다크 모드 편집기 및 실시간 PDF 미리보기](.github/assets/red-orange/preview-overview.png) |
 
 | 페이지 제한 경고 (`--max-pages`) | 컴파일 오류 드로어 (이전 PDF 유지) |
 |:---:|:---:|
-| ![페이지 제한 경고 배너](.github/assets/preview-page-limit.png) | ![컴파일 오류 드로어](.github/assets/preview-compile-error.png) |
+| ![페이지 제한 경고 배너](.github/assets/red-orange/preview-page-limit.png) | ![컴파일 오류 드로어](.github/assets/red-orange/preview-compile-error.png) |
 
 <div align="center">
 
 | 작성자 기록 CLI (`provenance.py`) |
 |:---:|
-| <img alt="작성자 기록 CLI 출력" src=".github/assets/preview-provenance.png" width="760px" /> |
+| <img alt="작성자 기록 CLI 출력" src=".github/assets/red-orange/preview-provenance.png" width="760px" /> |
 
 </div>
-
-> 내 논문을 열려면 `main.tex`가 있는 폴더에서 `python3 /path/to/galley/preview.py`를 실행하세요. 별도로 설치할 Python 패키지는 없습니다.
 
 ## 개요
 
@@ -73,10 +76,10 @@ Galley에서 한 문단을 쓴 뒤 에이전트가 파일에서 한 구절만 �
 
 ## 목차
 
+- [빠른 시작](#빠른-시작)
 - [개요](#개요)
 - [주요 기능](#주요-기능)
 - [설치](#설치)
-  - [빠른 시작](#빠른-시작)
   - [사전 요구 사항](#사전-요구-사항)
   - [다른 프로젝트에서 실행하기](#다른-프로젝트에서-실행하기)
 - [사용법](#사용법)
@@ -104,23 +107,17 @@ Galley에서 한 문단을 쓴 뒤 에이전트가 파일에서 한 구절만 �
 
 ## 설치
 
-### 빠른 시작
-
-```bash
-git clone https://github.com/inthree3/galley.git
-cd /path/to/your-latex-project
-
-python3 /path/to/galley/preview.py
-```
-
-실행하면 `http://127.0.0.1:23630`이 자동으로 열리고 `main.tex`가 즉시 컴파일됩니다.
-
 ### 사전 요구 사항
 
-- **Python 3.8+**
-- `PATH`에 설치된 **[tectonic](https://tectonic-typesetting.github.io/)**
-  - macOS: `brew install tectonic`
-  - Linux / Cargo: [Tectonic 설치 문서](https://tectonic-typesetting.github.io/book/latest/installation/index.html)
+- [Python 3.8 이상](https://www.python.org/downloads/)과 [Tectonic](https://tectonic-typesetting.github.io/book/latest/installation/index.html)을 설치하세요. 저장소를 복제하려면 Git도 필요합니다.
+- 브라우저에서 CodeMirror와 PDF.js를 cdnjs에서 불러오므로 인터넷 연결이 필요합니다.
+
+터미널에서 아래 명령으로 버전을 확인한 뒤 [빠른 시작](#빠른-시작)의 예제를 실행하세요.
+
+```bash
+python3 --version
+tectonic --version
+```
 
 ### 다른 프로젝트에서 실행하기
 
@@ -195,6 +192,11 @@ python3 provenance.py --dir ./paper sync
 
 ## 기여
 
+| [<img alt="GitHub Follow" src="https://img.shields.io/github/followers/inthree3?style=flat-square&logo=github&labelColor=111111&color=FF4D00" width="156px" />](https://github.com/inthree3) | **@inthree3**를 팔로우하고 다른 연구·개발 도구도 만나보세요. |
+| :----- | :----- |
+| [<img alt="Star Repo" src="https://img.shields.io/badge/star-Galley-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=111111" width="156px" />](https://github.com/inthree3/galley) | 논문 작성에 도움이 됐다면 Star로 응원해 주세요. |
+| [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=111111" width="156px" />](https://github.com/inthree3/galley/issues) | 버그 제보나 아이디어는 GitHub Issues에 남겨주세요. |
+
 기여를 환영합니다!
 
 1. 레포지토리를 Fork합니다.
@@ -215,7 +217,7 @@ python3 provenance.py --dir ./paper sync
 
 <p align="center">
   <a href="https://github.com/inthree3/galley">
-    <img src=".github/assets/footer.png" width="540" alt="이제 교정할 차례! 교정쇄 너머로 눈을 내민 치즈 고양이">
+    <img src=".github/assets/red-orange/footer.png" width="540" alt="이제 교정할 차례! 교정쇄 너머로 눈을 내민 치즈 고양이">
   </a>
 </p>
 

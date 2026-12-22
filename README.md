@@ -1,24 +1,9 @@
-<!-- <CENTERED SECTION FOR GITHUB DISPLAY> -->
-
 <div align="center">
 
-[![Galley — Who wrote this? Live LaTeX editor with word-by-word edit tracking](./.github/assets/hero.png)](https://github.com/inthree3/galley)
-
-</div>
-
-**Did I write that sentence?** When an agent revises a paragraph, see which of your words made it into the final draft.
-
-**Galley** is a local LaTeX editor. Write on the left and proofread the live PDF on the right. Galley tracks edits word by word, distinguishing browser saves from changes made on disk.
-
-| [<img alt="GitHub Follow" src="https://img.shields.io/github/followers/inthree3?style=flat-square&logo=github&labelColor=111111&color=FF4D00" width="156px" />](https://github.com/inthree3) | Follow **@inthree3** on GitHub for more research & developer tools. |
-| :----- | :----- |
-| [<img alt="Star Repo" src="https://img.shields.io/badge/star-Galley-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=111111" width="156px" />](https://github.com/inthree3/galley) | If this saves you time while drafting papers, consider starring the repository. |
-| [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=111111" width="156px" />](https://github.com/inthree3/galley/issues) | Share ideas, edge cases, or bug reports on GitHub Issues. |
-
-<div align="center">
+[![Galley — Who wrote this? Live LaTeX editor with word-by-word edit tracking](./.github/assets/red-orange/hero.png)](https://github.com/inthree3/galley)
 
 [![Python](https://img.shields.io/badge/python-3.8%2B-FF4D00?labelColor=111111&logo=python&logoColor=white&style=flat-square)](#prerequisites)
-[![Dependencies](https://img.shields.io/badge/python%20packages-0-FF4D00?labelColor=111111&style=flat-square)](#features)
+[![Dependencies](https://img.shields.io/badge/Python%20dependencies-zero-FF4D00?labelColor=111111&style=flat-square)](#features)
 [![Engine](https://img.shields.io/badge/engine-tectonic-FF4D00?labelColor=111111&style=flat-square)](https://tectonic-typesetting.github.io/)
 [![GitHub Stars](https://img.shields.io/github/stars/inthree3/galley?color=FF4D00&labelColor=111111&style=flat-square)](https://github.com/inthree3/galley/stargazers)
 [![GitHub Forks](https://img.shields.io/github/forks/inthree3/galley?color=FF4D00&labelColor=111111&style=flat-square)](https://github.com/inthree3/galley/network/members)
@@ -29,33 +14,51 @@
 
 </div>
 
-<!-- </CENTERED SECTION FOR GITHUB DISPLAY> -->
+**Galley** is a local LaTeX editor with a live PDF preview. See which words you wrote in the browser and which changed on disk.
 
-[![Sample paper](https://img.shields.io/badge/Sample%20paper-FF4D00?style=flat-square)](examples/berkeley/main.tex) [![Prerequisites](https://img.shields.io/badge/Prerequisites-FF4D00?style=flat-square)](#prerequisites)
+**Zero Python dependencies.** Bring Python 3.8+ and Tectonic for PDF compilation. No `pip install` or virtual environment required.
 
-With Python and Tectonic installed, open the sample paper from the repository root.
+## Quick Start
+
+On macOS with Homebrew, install any missing tools. If you already have them, skip this step. For other platforms, see [Installation](#installation).
 
 ```bash
+brew install python tectonic
+```
+
+Clone Galley and open the sample paper.
+
+```bash
+git clone https://github.com/inthree3/galley.git
+cd galley
 python3 preview.py --dir examples/berkeley
 ```
 
+Your browser opens the [local editor](http://127.0.0.1:23630). Edit a sentence on the left and watch the PDF update on the right. The first compile can take longer while Tectonic downloads files.
+
+**To open your own paper**, stop the demo with `Ctrl+C`. From the `galley` directory, replace the path below with the folder containing your `main.tex`.
+
+```bash
+python3 preview.py --dir ~/papers/my-paper
+```
+
+[![Sample paper](https://img.shields.io/badge/Sample%20paper-FF4D00?style=flat-square)](examples/berkeley/main.tex) [![Prerequisites](https://img.shields.io/badge/Prerequisites-FF4D00?style=flat-square)](#prerequisites)
+
 | Editor & Live PDF Preview (Light) | Editor & Live PDF Preview (Dark) |
 |:---:|:---:|
-| ![Editor and Live PDF Preview in Light Mode](.github/assets/preview-light.png) | ![Editor and Live PDF Preview in Dark Mode](.github/assets/preview-overview.png) |
+| ![Editor and Live PDF Preview in Light Mode](.github/assets/red-orange/preview-light.png) | ![Editor and Live PDF Preview in Dark Mode](.github/assets/red-orange/preview-overview.png) |
 
 | Page-Limit Warning (`--max-pages`) | Compile Error Drawer (Previous PDF Preserved) |
 |:---:|:---:|
-| ![Page-Limit Warning Banner](.github/assets/preview-page-limit.png) | ![Compile Error Drawer](.github/assets/preview-compile-error.png) |
+| ![Page-Limit Warning Banner](.github/assets/red-orange/preview-page-limit.png) | ![Compile Error Drawer](.github/assets/red-orange/preview-compile-error.png) |
 
 <div align="center">
 
 | Authorship Provenance CLI (`provenance.py`) |
 |:---:|
-| <img alt="Authorship Provenance CLI Output" src=".github/assets/preview-provenance.png" width="760px" /> |
+| <img alt="Authorship Provenance CLI Output" src=".github/assets/red-orange/preview-provenance.png" width="760px" /> |
 
 </div>
-
-> To open your own paper, run `python3 /path/to/galley/preview.py` in the folder containing `main.tex`. No pip install required.
 
 ## Overview
 
@@ -73,10 +76,10 @@ Suppose you write a paragraph in Galley and an agent revises one phrase on disk.
 
 ## Contents
 
+- [Quick Start](#quick-start)
 - [Overview](#overview)
 - [Features](#features)
 - [Installation](#installation)
-  - [Quick Start](#quick-start)
   - [Prerequisites](#prerequisites)
   - [Running from Any Project](#running-from-any-project)
 - [Usage](#usage)
@@ -104,23 +107,17 @@ Suppose you write a paragraph in Galley and an agent revises one phrase on disk.
 
 ## Installation
 
-### Quick Start
-
-```bash
-git clone https://github.com/inthree3/galley.git
-cd /path/to/your-latex-project
-
-python3 /path/to/galley/preview.py
-```
-
-That's it. Your browser opens `http://127.0.0.1:23630` and compiles `main.tex` immediately.
-
 ### Prerequisites
 
-- **Python 3.8+**
-- **[tectonic](https://tectonic-typesetting.github.io/)** available on `PATH`
-  - macOS: `brew install tectonic`
-  - Linux / Cargo: see the [Tectonic installation guide](https://tectonic-typesetting.github.io/book/latest/installation/index.html)
+- Install [Python 3.8+](https://www.python.org/downloads/) and [Tectonic](https://tectonic-typesetting.github.io/book/latest/installation/index.html). You also need Git to clone the repository.
+- Allow internet access for the browser to load CodeMirror and PDF.js from cdnjs.
+
+Check that both tools are on your `PATH`, then follow [Quick Start](#quick-start).
+
+```bash
+python3 --version
+tectonic --version
+```
 
 ### Running from Any Project
 
@@ -195,6 +192,11 @@ python3 provenance.py --dir ./paper sync
 
 ## Contributing
 
+| [<img alt="GitHub Follow" src="https://img.shields.io/github/followers/inthree3?style=flat-square&logo=github&labelColor=111111&color=FF4D00" width="156px" />](https://github.com/inthree3) | Follow **@inthree3** on GitHub for more research & developer tools. |
+| :----- | :----- |
+| [<img alt="Star Repo" src="https://img.shields.io/badge/star-Galley-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=111111" width="156px" />](https://github.com/inthree3/galley) | If this saves you time while drafting papers, consider starring the repository. |
+| [<img alt="Report Issues" src="https://img.shields.io/badge/issues-feedback-FF4D00?style=flat-square&logo=github&logoColor=white&labelColor=111111" width="156px" />](https://github.com/inthree3/galley/issues) | Share ideas, edge cases, or bug reports on GitHub Issues. |
+
 Contributions are welcome!
 
 1. Fork the repository
@@ -215,7 +217,7 @@ Keep changes focused and preserve the zero-dependency Python standard library de
 
 <p align="center">
   <a href="https://github.com/inthree3/galley">
-    <img src=".github/assets/footer.png" width="540" alt="Now proofread it. An orange cat peers over a marked-up paper.">
+    <img src=".github/assets/red-orange/footer.png" width="540" alt="Now proofread it. An orange cat peers over a marked-up paper.">
   </a>
 </p>
 
